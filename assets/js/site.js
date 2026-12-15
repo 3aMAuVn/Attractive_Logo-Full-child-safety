@@ -349,6 +349,60 @@
     });
   }
 
+  async function sendSubmission(form, success, extra) {
+    if (form.dataset.sending) return;
+    const lang = form.elements.language.value;
+    const local = (en, vi, cn) => lang === 'Chinese' ? cn : lang === 'Tiếng Việt' ? vi : en;
+    const field = form.querySelector('input[type=email]');
+    const address = field.value.trim();
+    const domain = address.split('@').pop().toLowerCase();
+    const fixes = new Map(Object.entries({
+      'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gmail.con':'gmail.com',
+      'gmal.com':'gmail.com', 'hotmial.com':'hotmail.com', 'yaho.com':'yahoo.com',
+      'outlok.com':'outlook.com'
+    }));
+    function emailError() {
+      field.setCustomValidity(local('Check your email address and use a permanent email domain.',
+        'Vui lòng kiểm tra địa chỉ email và dùng email lâu dài.', '请检查邮箱地址并使用非临时邮箱。'));
+      field.addEventListener('input', () => field.setCustomValidity(''), {once:true});
+      field.reportValidity();
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return emailError();
+    if (fixes.has(domain)) {
+      const suggestion = address.split('@')[0] + '@' + fixes.get(domain);
+      if (confirm(local('Use this address instead?', 'Dùng địa chỉ này?', '是否改用此邮箱？') + ' ' + suggestion)) field.value = suggestion;
+      else { field.focus(); return; }
+    }
+    const data = Object.create(null);
+    for (const [key,value] of new FormData(form)) {
+      data[key] = key in data ? [].concat(data[key],value) : value;
+    }
+    Object.assign(data,extra);
+    const button = form.querySelector('[type=submit]');
+    form.dataset.sending = '1';
+    if (button) button.disabled = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(),20000);
+    try {
+      const response = await fetch(form.action, {
+        method:'POST', credentials:'omit', redirect:'error', signal:controller.signal,
+        headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+      });
+      const body = await response.json();
+      if (body.error === 'email') return emailError();
+      if (!response.ok || body.ok !== true) throw Error();
+    } catch {
+      alert(local('Submission could not be confirmed. Check your details and try again.',
+        'Chưa xác nhận được việc gửi. Vui lòng kiểm tra và thử lại.', '未能确认提交。请检查资料后重试。'));
+      return;
+    } finally {
+      clearTimeout(timeout);
+      delete form.dataset.sending;
+      if (button) button.disabled = false;
+    }
+    success();
+  }
+
   function initRegisterForm() {
     var form = document.getElementById('registerForm');
     if (!form) return;
@@ -356,17 +410,13 @@
     var isVi = isVietnamesePage();
     var checkboxGroup = Array.prototype.slice.call(form.querySelectorAll('input[name="register_for"]'));
     var registerError = document.getElementById('registerError');
-    var submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
+
     var modal = document.getElementById('registerThankYouModal') || document.getElementById('thankYouModal');
     var closeBtn = document.getElementById('registerThankYouOkBtn') || document.getElementById('closeThankYou') || document.getElementById('thankYouOkBtn');
     var copyEmailBtn = document.getElementById('copyEmailBtn');
     var copyNote = document.getElementById('copyNote');
     var supportEmail = 'magicmathmasters@gmail.com';
-    var submitFrame = null;
-    var submitTarget = form.getAttribute('target');
-    var submissionPending = false;
 
-    if (submitTarget) submitFrame = document.querySelector('iframe[name="' + submitTarget + '"]');
 
     function validatePrograms() {
       if (!checkboxGroup.length) return true;
@@ -401,15 +451,7 @@
     validatePrograms();
     wireModalClose(modal, closeBtn);
 
-    if (submitFrame && !submitFrame.dataset.boundRegisterLoad) {
-      submitFrame.dataset.boundRegisterLoad = 'true';
-      submitFrame.addEventListener('load', function () {
-        if (!submissionPending) return;
-        submissionPending = false;
-        resetFormState();
-        showThanks();
-      });
-    }
+
 
     if (copyEmailBtn && !copyEmailBtn.dataset.boundCopy) {
       copyEmailBtn.dataset.boundCopy = 'true';
@@ -450,33 +492,8 @@
           return;
         }
 
-        if (submitFrame) {
-          submissionPending = true;
-          return;
-        }
-
         event.preventDefault();
-        var originalLabel = submitButton ? submitButton.textContent : '';
-        if (submitButton) {
-          submitButton.disabled = true;
-          submitButton.textContent = isVi ? 'Đang gửi...' : 'Submitting...';
-        }
-
-        fetch(form.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: new FormData(form)
-        }).then(function () {
-          resetFormState();
-          showThanks();
-        }).catch(function () {
-          alert(isVi ? 'Có lỗi khi gửi biểu mẫu. Vui lòng thử lại hoặc liên hệ qua điện thoại / email.' : 'There was a problem submitting the form. Please try again or contact us by phone/email.');
-        }).finally(function () {
-          if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = originalLabel;
-          }
-        });
+        sendSubmission(form, function () { resetFormState(); showThanks(); });
       });
     }
   }
@@ -485,27 +502,14 @@
     var form = document.getElementById('enquiryForm');
     if (!form) return;
 
-    var isVi = isVietnamesePage();
-    var submitFrame = null;
-    var submitTarget = form.getAttribute('target');
+
     var modal = document.getElementById('thankYouModal');
     var closeBtn = modal ? modal.querySelector('button') : null;
-    var submissionPending = false;
 
-    if (submitTarget) submitFrame = document.querySelector('iframe[name="' + submitTarget + '"]');
 
     wireModalClose(modal, closeBtn);
 
-    if (submitFrame && !submitFrame.dataset.boundEnquiryLoad) {
-      submitFrame.dataset.boundEnquiryLoad = 'true';
-      submitFrame.addEventListener('load', function () {
-        if (!submissionPending) return;
-        submissionPending = false;
-        form.reset();
-        setModalOpen(modal, true);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
+
 
     if (!form.dataset.boundSubmit) {
       form.dataset.boundSubmit = 'true';
@@ -516,22 +520,8 @@
           return;
         }
 
-        if (submitFrame) {
-          submissionPending = true;
-          return;
-        }
-
         event.preventDefault();
-        fetch(form.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: new FormData(form)
-        }).then(function () {
-          form.reset();
-          setModalOpen(modal, true);
-        }).catch(function () {
-          alert(isVi ? 'Có lỗi khi gửi biểu mẫu. Vui lòng thử lại.' : 'There was a problem submitting the form. Please try again.');
-        });
+        sendSubmission(form, function () { form.reset(); setModalOpen(modal, true); });
       });
     }
   }
@@ -549,7 +539,7 @@
     var prep6Radio = document.getElementById('club-prep6');
     var prepSubgroupWrap = document.getElementById('prepSubgroupWrap');
     var prepSubgroupRadios = document.querySelectorAll('input[name="prepSubgroup"]');
-    var submitFrame = document.querySelector('iframe[name="' + (form.getAttribute('target') || '') + '"]');
+
     var successMessage = document.getElementById('successMessage');
     var competitionMode = document.getElementById('competitionMode');
     var competitionLocationGroup = document.getElementById('competitionLocationGroup');
@@ -559,7 +549,7 @@
     var studentsField = document.getElementById('studentsField');
     var clubModal = document.getElementById('clubThankYouModal');
     var clubOkBtn = document.getElementById('clubThankYouOkBtn');
-    var submissionPending = false;
+
 
     function clearRowValues(row) {
       row.querySelectorAll('input, select, textarea').forEach(function (field) {
@@ -683,14 +673,6 @@
 
     wireModalClose(clubModal, clubOkBtn);
 
-    if (submitFrame && !submitFrame.dataset.boundClubLoad) {
-      submitFrame.dataset.boundClubLoad = 'true';
-      submitFrame.addEventListener('load', function () {
-        if (!submissionPending) return;
-        submissionPending = false;
-        afterSuccess();
-      });
-    }
 
     if (!form.dataset.boundSubmit) {
       form.dataset.boundSubmit = 'true';
@@ -730,21 +712,7 @@
         if (prepSubgroupField) prepSubgroupField.value = payload.prepSubgroup;
         if (studentsField) studentsField.value = JSON.stringify(payload.students);
 
-        if (submitFrame) {
-          submissionPending = true;
-          HTMLFormElement.prototype.submit.call(form);
-          return;
-        }
-
-        fetch(form.action, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: new FormData(form)
-        }).then(function () {
-          afterSuccess();
-        }).catch(function () {
-          alert('There was a problem submitting the Maths Club registration. Please try again.');
-        });
+        sendSubmission(form, afterSuccess, payload);
       });
     }
 

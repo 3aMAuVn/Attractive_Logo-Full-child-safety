@@ -91,8 +91,9 @@ hero_subtitle: 报名参加数学俱乐部
 </div>
 </div>
 <!-- Hidden iframe submit -->
-<iframe name="clubRegisterSubmitFrame" title="Club register submission" class="util-hidden"></iframe>
-<form action="https://script.google.com/macros/s/AKfycbw3KTCtU35eY_r7F1tgkd16FlDM_C5ETnvgsLSaCNdybcuZvajIoy6lyuvznWu3VDg/exec" id="mathsClubRegisterForm" method="post" novalidate="" target="clubSubmitFrame">
+<form action="https://practice.magicmathmaster.com.au/api/club-register" id="mathsClubRegisterForm" method="post" novalidate="">
+<input type="text" name="website" autocomplete="off" tabindex="-1" hidden aria-hidden="true"/>
+<input type="hidden" name="language" value="Chinese"/>
 <input name="formType" type="hidden" value="club-register"/>
 <input id="clubStreamField" name="clubStream" type="hidden"/>
 <input id="prepSubgroupField" name="prepSubgroup" type="hidden"/>
