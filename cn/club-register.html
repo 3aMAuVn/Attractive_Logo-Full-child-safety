@@ -43,7 +43,20 @@ hero_subtitle: 报名参加数学俱乐部
    </p>
 </div>
 </section>
-<section class="anchor-target" id="club-register">
+<div class="gate-anchor" id="club-register">
+<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
+<strong>数学俱乐部报名</strong>
+<h2>验证联系方式</h2>
+<p>我们将发送打开此表单的链接。链接有效期为60分钟，仅可提交一次。</p>
+<label hidden>验证方式<select name="contact_type"><option value="email">Email</option></select></label>
+<label><span id="contact-label">电子邮箱</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+<input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
+<button type="submit" class="btn btn-amber" disabled>发送链接</button>
+<p role="status" aria-live="polite"></p><noscript>请启用 JavaScript 以验证联系方式。</noscript>
+</form>
+</div>
+<section class="anchor-target" id="verified-club-register" data-verified-form hidden>
 <div class="club-shell">
 <div class="club-card">
 <h2 class="section-title">选择您的数学俱乐部分组</h2>

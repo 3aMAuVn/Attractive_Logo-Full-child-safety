@@ -43,7 +43,20 @@ permalink: /club-register.html
           </p>
 </div>
 </section>
-<section class="anchor-target" id="club-register">
+<div class="gate-anchor" id="club-register">
+<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
+<strong>Maths Club membership</strong>
+<h2>Verify your contact</h2>
+<p>We’ll send a link to open this form. The link expires in 60 minutes and works for one submission.</p>
+<label hidden>Verify by<select name="contact_type"><option value="email">Email</option></select></label>
+<label><span id="contact-label">Email address</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+<input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
+<button type="submit" class="btn btn-amber" disabled>Send my link</button>
+<p role="status" aria-live="polite"></p><noscript>JavaScript is required to verify your contact.</noscript>
+</form>
+</div>
+<section class="anchor-target" id="verified-club-register" data-verified-form hidden>
 <div class="club-shell">
 <div class="club-card">
 <h2 class="section-title">Choose your Maths Club stream</h2>

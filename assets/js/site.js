@@ -349,18 +349,125 @@
     });
   }
 
+  const contactApi = 'https://practice.magicmathmaster.com.au/forms-api/';
+  const formLink = new URLSearchParams(location.hash.slice(1)).get('verify_token');
+  if (formLink) history.replaceState(history.state, '', location.pathname + location.search);
+  const grants = new WeakMap();
+  const emailFixes = new Map(Object.entries({
+    'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gmail.con':'gmail.com',
+    'gmal.com':'gmail.com', 'hotmial.com':'hotmail.com', 'yaho.com':'yahoo.com',
+    'outlok.com':'outlook.com'
+  }));
+  function contactGate(){
+    const panel = document.querySelector('[data-verified-form]');
+    if (!panel) return;
+    const form = panel.matches('form') ? panel : panel.querySelector('form');
+    const gate = document.getElementById('contact-gate');
+    const kind = form.action.split('/').pop();
+    const language = form.elements.language.value;
+    const l = (en,vi,cn) => language === 'Chinese' ? cn : language === 'Tiếng Việt' ? vi : en;
+    const input = gate.elements.contact_value;
+    const channel = gate.elements.contact_type;
+    const submit = gate.querySelector('button');
+    const note = gate.querySelector('[role=status]');
+    const error = l('This link has expired, was used or belongs to another form. Request a new one.',
+      'Liên kết đã hết hạn, đã được dùng hoặc dành cho biểu mẫu khác. Vui lòng yêu cầu liên kết mới.',
+      '链接已过期、已使用或不适用于此表单，请重新获取。');
+    const unavailable = l('Unable to send a link. Please try again later.','Không thể gửi liên kết. Vui lòng thử lại sau.','无法发送链接，请稍后再试。');
+    const details = {form_type:kind,language};
+    async function call(action,data){
+      const response = await fetch(contactApi + action,{method:'POST',headers:{'Content-Type':'application/json'},
+        credentials:'omit',redirect:'error',cache:'no-store',body:JSON.stringify({...details,...data})});
+      return response.json();
+    }
+    function reset(message){
+      grants.delete(form);
+      panel.hidden=true;
+      gate.hidden=false;
+      note.textContent=message;
+      gate.scrollIntoView({block:'center'});
+    }
+    function unlock(body){
+      const mobile=body.contact_type==='mobile';
+      const field=form.elements[mobile ? (kind==='enquiry'?'mobile':kind==='register'?'mobile_number':'parentPhone') : (kind==='club-register'?'parentEmail':'email')];
+      field.defaultValue=field.value=body.contact_value;
+      field.readOnly=true;
+      field.classList.add('verified-contact');
+      const info=document.createElement('strong');
+      info.className='verified-label';
+      info.textContent=l('✓ Verified and locked','✓ Đã xác minh và khóa','✓ 已验证并锁定');
+      field.after(info);
+      grants.set(form,{token:formLink,reset:()=>reset(error),done:()=>{
+        grants.delete(form);
+        panel.hidden=true;
+        gate.hidden=false;
+        note.textContent=l('Submitted. Request a new link for another submission.','Đã gửi. Vui lòng yêu cầu liên kết mới để gửi thêm.','已提交。再次提交请获取新链接。');
+      }});
+      if(gate.parentElement.id){
+        const anchor=gate.parentElement.id;
+        gate.parentElement.removeAttribute('id');
+        panel.id=anchor;
+      }
+      panel.hidden=false;
+      gate.hidden=true;
+      panel.scrollIntoView({block:'start'});
+    }
+    submit.disabled=false;
+    const contactLabel=gate.querySelector('#contact-label'),emailLabel=contactLabel.textContent;
+    channel.onchange=()=>{
+      const mobile=channel.value==='mobile';
+      contactLabel.textContent=mobile?l('Australian mobile number','Số điện thoại di động Úc','澳大利亚手机号'):emailLabel;
+      input.type=mobile?'tel':'email';
+      input.autocomplete=mobile?'tel':'email';
+      input.placeholder=mobile?'04xx xxx xxx':'name@example.com';
+      input.value='';
+      note.textContent='';
+    };
+    gate.onsubmit=async event=>{
+      event.preventDefault();
+      if(submit.disabled)return;
+      const value=input.value.trim();
+      const domain=value.split('@').pop().toLowerCase();
+      if(channel.value==='email' && emailFixes.has(domain)){
+        const suggestion=value.split('@')[0]+'@'+emailFixes.get(domain);
+        if(!confirm(l('Use this address?','Dùng địa chỉ này?','改用此邮箱？')+' '+suggestion))return;
+        input.value=suggestion;
+      }
+      submit.disabled=true;
+      note.textContent=l('Sending…','Đang gửi…','发送中…');
+      try{
+        const body=await call('request-contact',{contact_type:channel.value,contact_value:input.value.trim(),website:gate.elements.website.value});
+        note.textContent=body.sent ? (channel.value==='mobile'?
+          l('Check your text messages for the link.','Kiểm tra tin nhắn SMS để mở liên kết.','请查看短信中的链接。'):
+          l('Open the link in your email. Check spam if needed.','Mở liên kết trong email. Kiểm tra cả thư rác.','请打开邮件中的链接，也请检查垃圾邮件。')) :
+          body.error==='limited'?l('Please wait before requesting another link.','Vui lòng đợi trước khi yêu cầu liên kết mới.','请稍后再申请新链接。'):
+          body.error==='contact'?l('Check your email or Australian mobile number.','Kiểm tra email hoặc số di động Úc.','请检查邮箱或澳大利亚手机号。'):unavailable;
+      } catch {note.textContent=unavailable;}
+      finally{submit.disabled=false;}
+    };
+    call('contact-options',{}).then(body=>{
+      if(body.mobile)channel.add(new Option(l('Australian mobile','Di động Úc','澳大利亚手机号'),'mobile'));
+      if(body.mobile)channel.closest('label').hidden=false;
+    }).catch(()=>{});
+    if(formLink){
+      note.textContent=l('Checking link…','Đang kiểm tra…','正在验证链接…');
+      submit.disabled=true;
+      call('verify-contact',{token:formLink}).then(body=>{
+        if(body.ok)unlock(body);else reset(error);
+      }).catch(()=>reset(l('Could not check your link. Reopen it to retry.','Vui lòng mở lại liên kết để thử lại.','请重新打开链接重试。')))
+      .finally(()=>{submit.disabled=false;});
+    }
+  }
+
   async function sendSubmission(form, success, extra) {
-    if (form.dataset.sending) return;
+    const grant=grants.get(form);
+    if (!grant || form.dataset.sending) return;
     const lang = form.elements.language.value;
     const local = (en, vi, cn) => lang === 'Chinese' ? cn : lang === 'Tiếng Việt' ? vi : en;
     const field = form.querySelector('input[type=email]');
     const address = field.value.trim();
     const domain = address.split('@').pop().toLowerCase();
-    const fixes = new Map(Object.entries({
-      'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gmail.con':'gmail.com',
-      'gmal.com':'gmail.com', 'hotmial.com':'hotmail.com', 'yaho.com':'yahoo.com',
-      'outlok.com':'outlook.com'
-    }));
+    const fixes=emailFixes;
     function emailError() {
       field.setCustomValidity(local('Check your email address and use a permanent email domain.',
         'Vui lòng kiểm tra địa chỉ email và dùng email lâu dài.', '请检查邮箱地址并使用非临时邮箱。'));
@@ -368,7 +475,7 @@
       field.reportValidity();
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return emailError();
-    if (fixes.has(domain)) {
+    if (!field.readOnly && fixes.has(domain)) {
       const suggestion = address.split('@')[0] + '@' + fixes.get(domain);
       if (confirm(local('Use this address instead?', 'Dùng địa chỉ này?', '是否改用此邮箱？') + ' ' + suggestion)) field.value = suggestion;
       else { field.focus(); return; }
@@ -378,10 +485,11 @@
       data[key] = key in data ? [].concat(data[key],value) : value;
     }
     Object.assign(data,extra);
+    data.verify_token=grant.token;
     const button = form.querySelector('[type=submit]');
     form.dataset.sending = '1';
     if (button) button.disabled = true;
-    let verification;
+
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),20000);
     try {
@@ -390,9 +498,10 @@
         headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
       });
       const body = await response.json();
-      if (body.error === 'email') return emailError();
+      if (body.error === 'invalid_link') return grant.reset();
+      if (body.error === 'email' && !field.readOnly) return emailError();
       if (!response.ok || body.ok !== true) throw Error();
-      if (body.status === "pending_verification") verification = body.sent;
+
     } catch {
       alert(local('Submission could not be confirmed. Check your details and try again.',
         'Chưa xác nhận được việc gửi. Vui lòng kiểm tra và thử lại.', '未能确认提交。请检查资料后重试。'));
@@ -403,22 +512,7 @@
       if (button) button.disabled = false;
     }
     success();
-    if (verification !== undefined) {
-      const card = document.querySelector('#registerThankYouModal .modal-card, #thankYouModal .modal-card');
-      if (!card) return;
-      card.querySelector('.verification-note')?.remove();
-      const note = document.createElement('p');
-      note.className = 'verification-note';
-      note.textContent = verification
-        ? local('Check your inbox and spam folder. Confirm your email within 48 hours.', 'Vui lòng kiểm tra hộp thư và thư rác. Xác nhận email trong vòng 48 giờ.', '请查看收件箱和垃圾邮件，并在48小时内验证邮箱。')
-        : local('Your form was saved. We could not send the confirmation email. Please try again later.', 'Đã lưu biểu mẫu nhưng chưa gửi được email xác nhận. Vui lòng thử lại sau.', '表单已保存，但未能发送确认邮件。请稍后重试。');
-      const link = document.createElement('a');
-      link.href = 'https://practice.magicmathmaster.com.au/resend-verification.html?kind=' + (form.id === 'registerForm' ? 'register' : 'enquiry');
-      link.textContent = local('Request another link', 'Yêu cầu đường dẫn mới', '重新获取验证链接');
-      note.append(document.createElement('br'), link);
-      const button = card.querySelector('button');
-      if (button) button.before(note); else card.append(note);
-    }
+    grant.done();
   }
 
   function initRegisterForm() {
@@ -746,6 +840,7 @@
     initRegisterForm();
     initEnquiryForm();
     initMathsClubRegisterForm();
+    contactGate();
     initPricingTool();
   });
 })();

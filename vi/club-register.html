@@ -42,7 +42,20 @@ permalink: /vi/club-register.html
 </div>
 </section>
 
-<section class="anchor-target" id="club-register">
+<div class="gate-anchor" id="club-register">
+<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
+<strong>Đăng ký Câu lạc bộ Toán</strong>
+<h2>Xác minh thông tin liên hệ</h2>
+<p>Chúng tôi sẽ gửi liên kết mở biểu mẫu này. Liên kết có hiệu lực trong 60 phút và chỉ dùng để gửi một lần.</p>
+<label hidden>Xác minh qua<select name="contact_type"><option value="email">Email</option></select></label>
+<label><span id="contact-label">Địa chỉ email</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+<input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
+<button type="submit" class="btn btn-amber" disabled>Gửi liên kết</button>
+<p role="status" aria-live="polite"></p><noscript>Vui lòng bật JavaScript để xác minh.</noscript>
+</form>
+</div>
+<section class="anchor-target" id="verified-club-register" data-verified-form hidden>
 <div class="club-shell">
 <div class="club-card">
 <h2 class="section-title">Chọn nhánh Câu lạc bộ Toán</h2>

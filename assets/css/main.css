@@ -10443,3 +10443,21 @@ body.page-index .hero-snap-cta a.btn-start-free:hover {
   .hero-snap-pills { gap: 12px !important; }
   .hero-snap-cta { gap: 12px !important; }
 }
+/* Contact verification on the three website forms */
+[data-verified-form][hidden],#contact-gate[hidden],#contact-gate [hidden]{display:none!important}
+.gate-anchor,[data-verified-form]{scroll-margin-top:110px}
+#contact-gate{box-sizing:border-box;width:min(100%,520px);margin:22px auto;padding:clamp(18px,4vw,32px);border-radius:22px;background:white;border:1px solid #bfd7ef;box-shadow:0 8px 32px #16365912;text-align:left;color:#102747}
+#contact-gate img{display:block;margin:0 auto 10px;object-fit:contain}
+#contact-gate strong,#contact-gate h2{display:block;text-align:center;margin:4px 0;line-height:1.3}
+#contact-gate strong{color:#125bb0;font-size:15px}
+#contact-gate h2{font-size:clamp(22px,4vw,28px);color:#102747}
+#contact-gate p{margin:12px 0;line-height:1.5}
+#contact-gate label{display:block;font-weight:700;margin:16px 0}
+#contact-gate :is(input,select,button){box-sizing:border-box;display:block;width:100%;min-height:46px;font-size:16px;padding:10px 14px;border-radius:12px;margin:6px 0}
+#contact-gate :is(input,select){border:1px solid #779ac3;background:#f6faff;color:#102747}
+#contact-gate button{border:0;background:#104eac;color:white;font-weight:bold;cursor:pointer}
+#contact-gate button:hover{background:#0d387a}
+#contact-gate button:disabled{opacity:.6;cursor:wait}
+#contact-gate [role=status]:not(:empty){background:#eef6ff;border-radius:12px;padding:12px;color:#143f78}
+[data-verified-form] input.verified-contact{background:#ebfaf2;border-color:#57a989;color:#124a34}
+.verified-label{display:block;color:#125c42;font-size:14px;margin:4px 0}

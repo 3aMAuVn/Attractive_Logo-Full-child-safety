@@ -44,7 +44,20 @@ permalink: /register.html
         We will contact you shortly to confirm the best next step for your child.
       </p>
 </section>
-<form action="https://practice.magicmathmaster.com.au/forms-api/register" id="registerForm" method="post" novalidate="">
+<div class="gate-anchor">
+<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
+<strong>Tutoring registration</strong>
+<h2>Verify your contact</h2>
+<p>We’ll send a link to open this form. The link expires in 60 minutes and works for one submission.</p>
+<label hidden>Verify by<select name="contact_type"><option value="email">Email</option></select></label>
+<label><span id="contact-label">Email address</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
+<input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
+<button type="submit" class="btn btn-amber" disabled>Send my link</button>
+<p role="status" aria-live="polite"></p><noscript>JavaScript is required to verify your contact.</noscript>
+</form>
+</div>
+<form action="https://practice.magicmathmaster.com.au/forms-api/register" id="registerForm" method="post" novalidate="" data-verified-form hidden>
 <input type="text" name="website" autocomplete="off" tabindex="-1" hidden aria-hidden="true"/>
 <input type="hidden" name="formType" value="tutoring-register"/>
 <input name="language" type="hidden" value="English"/>
