@@ -381,6 +381,7 @@
     const button = form.querySelector('[type=submit]');
     form.dataset.sending = '1';
     if (button) button.disabled = true;
+    let verification;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),20000);
     try {
@@ -391,6 +392,7 @@
       const body = await response.json();
       if (body.error === 'email') return emailError();
       if (!response.ok || body.ok !== true) throw Error();
+      if (body.status === "pending_verification") verification = body.sent;
     } catch {
       alert(local('Submission could not be confirmed. Check your details and try again.',
         'Chưa xác nhận được việc gửi. Vui lòng kiểm tra và thử lại.', '未能确认提交。请检查资料后重试。'));
@@ -401,6 +403,22 @@
       if (button) button.disabled = false;
     }
     success();
+    if (verification !== undefined) {
+      const card = document.querySelector('#registerThankYouModal .modal-card, #thankYouModal .modal-card');
+      if (!card) return;
+      card.querySelector('.verification-note')?.remove();
+      const note = document.createElement('p');
+      note.className = 'verification-note';
+      note.textContent = verification
+        ? local('Check your inbox and spam folder. Confirm your email within 48 hours.', 'Vui lòng kiểm tra hộp thư và thư rác. Xác nhận email trong vòng 48 giờ.', '请查看收件箱和垃圾邮件，并在48小时内验证邮箱。')
+        : local('Your form was saved. We could not send the confirmation email. Please try again later.', 'Đã lưu biểu mẫu nhưng chưa gửi được email xác nhận. Vui lòng thử lại sau.', '表单已保存，但未能发送确认邮件。请稍后重试。');
+      const link = document.createElement('a');
+      link.href = 'https://practice.magicmathmaster.com.au/resend-verification.html?kind=' + (form.id === 'registerForm' ? 'register' : 'enquiry');
+      link.textContent = local('Request another link', 'Yêu cầu đường dẫn mới', '重新获取验证链接');
+      note.append(document.createElement('br'), link);
+      const button = card.querySelector('button');
+      if (button) button.before(note); else card.append(note);
+    }
   }
 
   function initRegisterForm() {
