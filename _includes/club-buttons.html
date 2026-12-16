@@ -1,0 +1,10 @@
+{% if page.lang == "vi" %}
+  <a class="btn btn-amber" href="club-register.html">Đăng ký Câu lạc bộ Toán</a>
+  <a class="btn btn-cyan" href="pricing.html#maths-club-fee">Xem học phí Câu lạc bộ Toán</a>
+{% elsif page.url contains "/cn/" %}
+  <a class="btn btn-amber" href="club-register.html">报名参加数学俱乐部</a>
+  <a class="btn btn-cyan" href="pricing.html#maths-club-fee">查看数学俱乐部费用</a>
+{% else %}
+  <a class="btn btn-amber" href="club-register.html">Register for Maths Club</a>
+  <a class="btn btn-cyan" href="pricing.html#maths-club-fee">View Maths Club Fees</a>
+{% endif %}

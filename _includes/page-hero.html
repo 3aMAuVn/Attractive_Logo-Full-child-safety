@@ -8,9 +8,24 @@
     {% if page.kicker %}<p class="page-hero__kicker">{{ page.kicker }}</p>{% endif %}
     <h1>{{ page.hero_title | default: page.title }}</h1>
     {% if page.hero_subtitle %}<p>{{ page.hero_subtitle }}</p>{% endif %}
+    {% if page.club_hero %}
+    <div class="page-hero__actions club-hero-actions">
+      {% include club-buttons.html %}
+    </div>
+    <p class="club-hero-note">
+      {% if is_vi %}
+        <a href="register.html">Đăng ký học thêm hằng tuần</a> đã bao gồm quyền tham gia Câu lạc bộ Toán.
+      {% elsif is_zh %}
+        <a href="register.html">报名每周辅导课程</a>即可参加数学俱乐部。
+      {% else %}
+        <a href="register.html">Weekly tutoring</a> includes Maths Club access.
+      {% endif %}
+    </p>
+    {% else %}
     <div class="page-hero__actions">
       <a class="btn btn-amber" href="{% if is_vi %}{{ '/vi/register.html' | relative_url }}{% elsif is_zh %}{{ '/cn/register.html' | relative_url }}{% else %}{{ '/register.html' | relative_url }}{% endif %}">{% if is_vi %}Đăng ký{% elsif is_zh %}报名{% else %}Register{% endif %}</a>
       <a class="btn btn-success" href="{% if is_vi %}{{ '/vi/enquiry.html' | relative_url }}{% elsif is_zh %}{{ '/cn/enquiry.html' | relative_url }}{% else %}{{ '/enquiry.html' | relative_url }}{% endif %}">{% if is_vi %}Gửi yêu cầu{% elsif is_zh %}咨询{% else %}Enquire{% endif %}</a>
     </div>
+    {% endif %}
   </div>
 </section>
