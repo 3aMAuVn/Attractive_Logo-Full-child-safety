@@ -71,6 +71,7 @@
       phone.setCustomValidity(error.textContent);
     }
     function validate(){
+      if(!phone.readOnly&&!phone.value.trim()){showError(false);return {};}
       const result=window.mmmPhone(window.libphonenumber,phone.value,dial.value);
       showError(!result);
       return result;
@@ -160,7 +161,8 @@
       if(lesson)data.learning_mode=/online|线上/i.test(lesson.value)?'Online':/face-to-face|school group|线下|校内/i.test(lesson.value)?'In person':lesson.value;
       const parsed=validate();
       if(!parsed){phone.focus();return false;}
-      Object.assign(data,parsed,{international_phone:parsed.phone,[phone.name]:parsed.phone});
+      if(parsed.phone)Object.assign(data,parsed,{international_phone:parsed.phone,[phone.name]:parsed.phone});
+      else {data[phone.name]='';delete data.phone_region;}
       if(kind==='club-register'){
         const grades=form.querySelectorAll('select[name="grade[]"]');
         data.students.forEach((student,i)=>{
