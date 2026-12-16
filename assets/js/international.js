@@ -6,7 +6,7 @@
   function international(form,kind,l){
     const locale=l('en','vi','zh-CN');
     const regionNames=Intl.DisplayNames?new Intl.DisplayNames([locale],{type:'region'}):null;
-    const names=Object.keys(regions).map(id=>[id,(regionNames?.of(id)||regions[id][0])+' (+'+regions[id][1]+')'])
+    const names=Object.keys(regions).map(id=>[id,(regionNames?.of(id)||regions[id][0])])
       .sort((a,b)=>a[1].localeCompare(b[1],locale));
     const localZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
     const browserZone=({'Asia/Saigon':'Asia/Ho_Chi_Minh','Asia/Calcutta':'Asia/Kolkata','Europe/Kiev':'Europe/Kyiv'})[localZone]||localZone;
@@ -55,9 +55,35 @@
     const options=Array.from(mode.options);
     const online=l('Online','Trực tuyến','线上');
     const phone=form.querySelector('input[type=tel]');
-    const phoneHelp=document.createElement('small');
-    phoneHelp.className='phone-help';
-    phone.after(phoneHelp);
+    const dial=form.elements.phone_region;
+    const error=form.querySelector('#phoneError');
+    for(const [key,name] of names){
+      const option=new Option('+'+regions[key][1]+' '+key+' · '+name,key);
+      dial.add(option);
+    }
+    let manual=phone.readOnly;
+    dial.value='AU';
+    dial.disabled=phone.readOnly;
+    function showError(bad){
+      error.hidden=!bad;
+      error.textContent=bad?l('Check the calling code and enter a valid phone number.','Kiểm tra mã quốc gia và nhập số điện thoại hợp lệ.','请检查电话区号并输入有效的电话号码。'):'';
+      phone.setAttribute('aria-invalid',String(bad));
+      phone.setCustomValidity(error.textContent);
+    }
+    function validate(){
+      const result=window.mmmPhone(window.libphonenumber,phone.value,dial.value);
+      showError(!result);
+      return result;
+    }
+    function hint(){
+      phone.placeholder=dial.value==='AU'?'0412 345 678':l('Phone number','Số điện thoại','电话号码');
+      showError(false);
+    }
+    dial.onchange=()=>{manual=true;hint();if(phone.value)validate()};
+    phone.addEventListener('input',()=>showError(false));
+    phone.addEventListener('blur',validate);
+    phone.addEventListener('invalid',()=>showError(true));
+    form.addEventListener('phone-error',()=>{showError(true);phone.focus()});
     const fee=document.createElement('p');
     fee.className='study-fees';
     const price=document.createElement('a');
@@ -103,11 +129,10 @@
         if(contest.selectedOptions[0]?.disabled)contest.value='';
         contest.dispatchEvent(new Event('change'));
       }
-      phoneHelp.textContent=phone.readOnly?'':(id?'+'+regions[id][1]+' · ':'')+l('Local number or full number with + country code','Số địa phương hoặc số đầy đủ có dấu + và mã quốc gia','可填写本地号码或以 + 和国家区号开头的完整号码');
-      phone.setCustomValidity('');
+      if(!manual)dial.value=id||'AU';
+      hint();
     }
     country.onchange=changeRegion;
-    phone.addEventListener('input',()=>phone.setCustomValidity(''));
     changeRegion();
     function yearOptions(){
       for(const select of form.querySelectorAll('select[name="grade[]"]')){
@@ -133,14 +158,9 @@
       data.country=regions[id][0];
       data.currency='AUD';
       if(lesson)data.learning_mode=/online|线上/i.test(lesson.value)?'Online':/face-to-face|school group|线下|校内/i.test(lesson.value)?'In person':lesson.value;
-      if(phone.value.trim()){
-        const parsed=window.libphonenumber?.parsePhoneNumberFromString(phone.value.trim(),{defaultCountry:id,extract:false});
-        if(!parsed?.isPossible()){
-          phone.setCustomValidity(l('Check the number and country code.','Vui lòng kiểm tra số điện thoại và mã quốc gia.','请检查号码和国家区号。'));
-          phone.reportValidity();return false;
-        }
-        data.international_phone=parsed.number;
-      }
+      const parsed=validate();
+      if(!parsed){phone.focus();return false;}
+      Object.assign(data,parsed,{international_phone:parsed.phone,[phone.name]:parsed.phone});
       if(kind==='club-register'){
         const grades=form.querySelectorAll('select[name="grade[]"]');
         data.students.forEach((student,i)=>{

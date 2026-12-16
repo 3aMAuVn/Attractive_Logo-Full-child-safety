@@ -45,7 +45,8 @@ permalink: /register.html
       </p>
 </section>
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
-<script src="/assets/js/international.js?v=1"></script>
+<script src="/assets/js/phone.js?v=1"></script>
+<script src="/assets/js/international.js?v=2"></script>
 <div class="gate-anchor">
 <form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
 <img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
@@ -77,7 +78,11 @@ permalink: /register.html
 </div>
 <div class="field-block">
 <label class="required" for="mobileNumber">📱 Mobile Number</label>
-<input autocomplete="tel" id="mobileNumber" name="mobile_number" placeholder="Short-answer text" required="" type="tel"/>
+<div class="family-phone">
+  <select name="phone_region" aria-label="Calling code" aria-describedby="phoneError"></select>
+  <input id="mobileNumber" name="mobile_number" required="" type="tel" autocomplete="tel" aria-describedby="phoneError"/>
+</div>
+<small id="phoneError" role="alert" hidden></small>
 </div>
 </section>
 <section class="form-card">

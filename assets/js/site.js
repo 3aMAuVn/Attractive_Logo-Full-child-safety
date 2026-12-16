@@ -506,6 +506,7 @@
         headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
       });
       const body = await response.json();
+      if (body.error === 'phone') return form.dispatchEvent(new Event('phone-error'));
       if (body.error === 'invalid_link') return grant.reset();
       if (body.error === 'email' && !field.readOnly) return emailError();
       if (!response.ok || body.ok !== true) throw Error();
