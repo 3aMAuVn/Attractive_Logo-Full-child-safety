@@ -350,8 +350,14 @@
   }
 
   const contactApi = 'https://practice.magicmathmaster.com.au/forms-api/';
-  const formLink = new URLSearchParams(location.hash.slice(1)).get('verify_token');
-  if (formLink) history.replaceState(history.state, '', location.pathname + location.search);
+  const formAddress=new URL(location.href);
+  const oldFragment=new URLSearchParams(location.hash.slice(1));
+  const formLink=formAddress.searchParams.get('verify_token')||oldFragment.get('verify_token');
+  if(formLink){
+    formAddress.searchParams.delete('verify_token');
+    if(oldFragment.has('verify_token'))formAddress.hash='';
+    history.replaceState(history.state,'',formAddress.pathname+formAddress.search+formAddress.hash);
+  }
   const grants = new WeakMap();
   const emailFixes = new Map(Object.entries({
     'gmial.com':'gmail.com', 'gmai.com':'gmail.com', 'gmail.con':'gmail.com',
@@ -397,7 +403,8 @@
       info.className='verified-label';
       info.textContent=l('✓ Verified and locked','✓ Đã xác minh và khóa','✓ 已验证并锁定');
       field.after(info);
-      grants.set(form,{token:formLink,reset:()=>reset(error),done:()=>{
+      const enrich=window.mmmStudyLocation(form,kind,l);
+      grants.set(form,{enrich,token:formLink,reset:()=>reset(error),done:()=>{
         grants.delete(form);
         panel.hidden=true;
         gate.hidden=false;
@@ -485,6 +492,7 @@
       data[key] = key in data ? [].concat(data[key],value) : value;
     }
     Object.assign(data,extra);
+    if(!grant.enrich(data))return;
     data.verify_token=grant.token;
     const button = form.querySelector('[type=submit]');
     form.dataset.sending = '1';
@@ -729,8 +737,9 @@
     }
 
     function updateCompetitionLocation() {
-      var needsLocation = competitionMode && competitionMode.value === 'In-person (if available)';
+      var needsLocation = competitionMode && /in-person|trực tiếp|线下/i.test(competitionMode.value);
       if (!competitionLocationGroup || !competitionLocation) return;
+      competitionLocationGroup.classList.toggle('util-hidden',!needsLocation);
       competitionLocationGroup.style.display = needsLocation ? 'block' : 'none';
       competitionLocation.required = !!needsLocation;
       if (!needsLocation) competitionLocation.value = '';

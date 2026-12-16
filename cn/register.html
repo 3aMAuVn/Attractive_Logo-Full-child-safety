@@ -44,11 +44,14 @@ hero_subtitle: 开始您的数学学习之旅
   如果您希望报名参加 魔法数学大师 课程，请填写此表。我们会尽快与您联系，确认最适合孩子的下一步安排。
   </p>
 </section>
+<script src="/assets/js/vendor/libphonenumber-min.js"></script>
+<script src="/assets/js/international.js?v=1"></script>
 <div class="gate-anchor">
 <form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
 <img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
 <strong>辅导报名</strong>
 <h2>验证联系方式</h2>
+<p class="world-welcome">欢迎国际学生！您可以在世界各地参加在线辅导或数学俱乐部。验证后请选择国家或地区和时区。 所有费用均以澳元（AUD）计价。</p>
 <p>我们将发送打开此表单的链接。链接有效期为60分钟，仅可提交一次。</p>
 <label hidden>验证方式<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">电子邮箱</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
