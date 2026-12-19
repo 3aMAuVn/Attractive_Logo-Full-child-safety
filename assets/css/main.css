@@ -10678,3 +10678,6 @@ body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero
   .qr-card .qr-body.email-scan { grid-template-columns:var(--qr-large) minmax(0,1fr); }
   .email-scan .qr-original { width:var(--qr-large); }
 }
+body.page-index:not(.page-vi):not(.page-cn) .hero.hero--with-banner .hero-snap-desc {
+  max-width: min(100%, 94ch) !important;
+}
