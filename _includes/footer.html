@@ -20,9 +20,9 @@
 
     <div class="footer-inline__email">
       <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>
-      <a class="site-qr-mini" href="https://www.magicmathmaster.com.au/">
-        <img src="/assets/img/qr/qr-website.png" width="123" height="123" alt="" loading="lazy">
-        <span>{% if is_vi %}Quét mã để truy cập{% elsif is_zh %}扫码访问{% else %}Scan to visit{% endif %}<br>magicmathmaster.com.au</span>
+      <a class="site-qr-mini" href="https://www.magicmathmaster.com.au/{% if is_vi %}vi/{% elsif is_zh %}cn/{% endif %}">
+        <img src="/assets/img/qr/qr-website{% if is_vi %}-vi{% elsif is_zh %}-cn{% endif %}.png" width="123" height="123" alt="" loading="lazy">
+        <span>{% if is_vi %}Quét mã để truy cập{% elsif is_zh %}扫码访问{% else %}Scan to visit{% endif %}<br>magicmathmaster.com.au{% if is_vi %}/vi/{% elsif is_zh %}/cn/{% endif %}</span>
       </a>
     </div>
   </div>
