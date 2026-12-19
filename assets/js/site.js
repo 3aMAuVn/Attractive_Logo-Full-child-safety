@@ -638,7 +638,10 @@
         }
 
         event.preventDefault();
-        sendSubmission(form, function () { resetFormState(); showThanks(); });
+        sendSubmission(form, function () { resetFormState(); showThanks(); }, {
+          school_name: schoolFields.hidden ? null : form.elements.school_name.value.trim(),
+          school_address: schoolFields.hidden ? null : form.elements.school_address.value.trim()
+        });
       });
     }
   }
