@@ -539,6 +539,28 @@
     var supportEmail = 'magicmathmasters@gmail.com';
 
 
+    const lesson = form.querySelector('#lessonType');
+    const group = form.querySelector('[data-group-lessons]');
+    const schoolFields = form.querySelector('#schoolGroupFields');
+    const schoolNote = form.querySelector('#schoolGroupNote');
+    function toggleSchoolGroup() {
+      if (!schoolFields || !group || !lesson) return;
+      const school = !!lesson.selectedOptions[0]?.hasAttribute('data-school-group');
+      const active = school && group.checked;
+      schoolNote.hidden = !school;
+      schoolFields.hidden = !active;
+      schoolFields.querySelectorAll('input').forEach(input => {
+        input.disabled = !active;
+        input.required = active;
+        if (!active) input.value = '';
+      });
+    }
+    if (schoolFields) {
+      lesson.addEventListener('change', toggleSchoolGroup);
+      group.addEventListener('change', toggleSchoolGroup);
+      toggleSchoolGroup();
+    }
+
     function validatePrograms() {
       if (!checkboxGroup.length) return true;
       var hasSelection = checkboxGroup.some(function (box) { return box.checked; });
@@ -551,6 +573,7 @@
 
     function resetFormState() {
       form.reset();
+      toggleSchoolGroup();
       initSelectOtherFields(form);
       validatePrograms();
       if (copyNote) copyNote.textContent = '';
@@ -606,6 +629,7 @@
     if (!form.dataset.boundSubmit) {
       form.dataset.boundSubmit = 'true';
       form.addEventListener('submit', function (event) {
+        toggleSchoolGroup();
         var programsValid = validatePrograms();
         if (!programsValid || !form.checkValidity()) {
           event.preventDefault();

@@ -178,7 +178,7 @@ permalink: /vi/register.html
 <legend class="required">Bạn muốn đăng ký chương trình nào?</legend>
 <div class="option-list">
 <label class="option"><input name="register_for" type="checkbox" value="One-to-one"/> Học kèm 1-1</label>
-<label class="option"><input name="register_for" type="checkbox" value="Group lessons"/> Lớp học nhóm</label>
+<label class="option"><input data-group-lessons name="register_for" type="checkbox" value="Group lessons"/> Lớp học nhóm</label>
 <label class="option"><input name="register_for" type="checkbox" value="Maths Club"/> Câu lạc bộ Toán</label>
 <label class="option"><input name="register_for" type="checkbox" value="Maths competition training"/> Luyện thi toán</label>
 </div>
@@ -192,11 +192,22 @@ permalink: /vi/register.html
 <option value="Face-to-face one-to-one (Coburg/ nearby)">Học trực tiếp 1-1 (Coburg / khu vực gần đó)</option>
 <option value="Face-to-face group (Coburg area/nearby)">Học trực tiếp theo nhóm (khu vực Coburg / gần đó)</option>
 <option value="Group (online)">Học nhóm online</option>
-<option value="School group program (at student’s school)">Chương trình học nhóm tại trường của học sinh</option>
+<option data-school-group value="School group program (at student’s school)">Học nhóm tại trường của học sinh — đăng ký nguyện vọng, cần nhà trường phê duyệt</option>
 <option value="Either is fine">Hình thức nào cũng được</option>
 <option value="Not sure yet">Chưa chắc chắn</option>
 <option value="Other">Khác</option>
 </select>
+<div id="schoolGroupNote" hidden style="margin-top:8px;color:#344766;font-size:.95rem;line-height:1.5">Các lớp nhóm trước hoặc sau giờ học chỉ được tổ chức khi nhà trường chấp thuận. Lựa chọn này ghi nhận nguyện vọng của bạn. Nếu trường chưa có nhóm, chúng tôi sẽ liên hệ để giới thiệu lớp trực tuyến hoặc gần nhà.</div>
+<div id="schoolGroupFields" hidden>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolName">Tên trường</label>
+    <input type="text" id="schoolName" name="school_name" maxlength="180" pattern=".*\S.*" placeholder="Ví dụ: Coburg High School" disabled>
+  </div>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolAddress">Địa chỉ trường</label>
+    <input type="text" id="schoolAddress" name="school_address" maxlength="350" pattern=".*\S.*" placeholder="Ví dụ: 101 Urquhart St, Coburg VIC 3058" disabled>
+  </div>
+</div>
 <div class="inline-other" id="lessonOther">
 <input name="lesson_type_other" placeholder="Vui lòng ghi rõ" type="text"/>
 </div>

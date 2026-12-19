@@ -142,7 +142,7 @@ hero_subtitle: 开始您的数学学习之旅
     一对一辅导
    </label>
 <label class="option">
-<input name="register_for" type="checkbox" value="小组课程"/>
+<input data-group-lessons name="register_for" type="checkbox" value="小组课程"/>
     小组课程
    </label>
 <label class="option">
@@ -160,11 +160,22 @@ hero_subtitle: 开始您的数学学习之旅
 <option value="线下一对一（墨尔本科堡 / 附近）">线下一对一（墨尔本科堡 / 附近）</option>
 <option value="线下小组（墨尔本科堡区域 / 附近）">线下小组（墨尔本科堡区域 / 附近）</option>
 <option value="线上小组">线上小组</option>
-<option value="校内小组课程（在学生学校）">校内小组课程（在学生学校）</option>
+<option data-school-group value="校内小组课程（在学生学校）">校内小组课程（在学生就读的学校，须经学校批准，仅登记意向）</option>
 <option value="两者皆可">两者皆可</option>
 <option value="暂时还不确定">暂时还不确定</option>
 <option value="其他">其他</option>
 </select>
+<div id="schoolGroupNote" hidden style="margin-top:8px;color:#344766;font-size:.95rem;line-height:1.5">校内课前或课后小组课程须经学校批准。选择此项仅表示有意参加。如果学校目前没有开班，我们会与您联系，介绍线上或附近的课程。</div>
+<div id="schoolGroupFields" hidden>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolName">学校名称</label>
+    <input type="text" id="schoolName" name="school_name" maxlength="180" pattern=".*\S.*" placeholder="例如： Coburg High School" disabled>
+  </div>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolAddress">学校地址</label>
+    <input type="text" id="schoolAddress" name="school_address" maxlength="350" pattern=".*\S.*" placeholder="例如： 101 Urquhart St, Coburg VIC 3058" disabled>
+  </div>
+</div>
 <div class="inline-other" id="lesson其他">
 <input name="lesson_type_other" placeholder="请说明" type="text"/>
 </div>

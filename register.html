@@ -142,7 +142,7 @@ permalink: /register.html
               One-to-one
             </label>
 <label class="option">
-<input name="register_for" type="checkbox" value="Group lessons"/>
+<input data-group-lessons name="register_for" type="checkbox" value="Group lessons"/>
               Group lessons
             </label>
 <label class="option">
@@ -160,11 +160,22 @@ permalink: /register.html
 <option value="Face-to-face one-to-one (Coburg/ nearby)">Face-to-face one-to-one (Coburg/ nearby)</option>
 <option value="Face-to-face group (Coburg area/nearby)">Face-to-face group (Coburg area/nearby)</option>
 <option value="Group (online)">Group (online)</option>
-<option value="School group program (at student’s school)">School group program (at student’s school)</option>
+<option data-school-group value="School group program (at student’s school)">School group program (at student's school — subject to school approval / EOI)</option>
 <option value="Either is fine">Either is fine</option>
 <option value="Not sure yet">Not sure yet</option>
 <option value="Other">Other</option>
 </select>
+<div id="schoolGroupNote" hidden style="margin-top:8px;color:#344766;font-size:.95rem;line-height:1.5">On-campus before/after-school groups run only where approved by the school. Selecting this registers your interest—if your school doesn’t currently have a group, we’ll follow up with online or local options.</div>
+<div id="schoolGroupFields" hidden>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolName">School name</label>
+    <input type="text" id="schoolName" name="school_name" maxlength="180" pattern=".*\S.*" placeholder="e.g., Coburg High School" disabled>
+  </div>
+  <div class="field-block" style="margin-top:14px">
+    <label class="required" for="schoolAddress">School's address</label>
+    <input type="text" id="schoolAddress" name="school_address" maxlength="350" pattern=".*\S.*" placeholder="e.g., 101 Urquhart St, Coburg VIC 3058" disabled>
+  </div>
+</div>
 <div class="inline-other" id="lessonOther">
 <input name="lesson_type_other" placeholder="Please specify" type="text"/>
 </div>
