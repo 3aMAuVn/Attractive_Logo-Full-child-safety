@@ -10544,3 +10544,37 @@ body.page-index .hero-snap-cta a.btn-start-free:hover {
 .topbar.premium-topbar .mmm-nav-toggle{padding:0;line-height:1}
 
 .topbar.premium-topbar .nav-wrap:has(#mmm-main-links) .lang-menu{flex:none!important;width:auto!important;margin:0!important;align-self:center!important}
+
+/* Keep the full-width home banner independent of the text measure. */
+body.page-index:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner {
+  width:100% !important;
+  max-width:none !important;
+  box-sizing:border-box;
+  margin-inline:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+body.page-index:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner > .container {
+  width:100% !important;
+  max-width:960px !important;
+  margin:0 auto !important;
+  text-align:center !important;
+}
+body.page-index .hero.hero--with-banner .hero-snap-grid.hero-snap-grid-split {
+  width:100% !important;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr) !important;
+  margin-inline:auto !important;
+  justify-items:center;
+}
+@media (max-width:480px) {
+  body.page-index :is(.mini-card,.home-demo-showcase,.club-highlight) {
+    min-width:0!important;
+    box-sizing:border-box;
+    max-width:100% !important;
+    overflow-wrap:anywhere;
+  }
+}
