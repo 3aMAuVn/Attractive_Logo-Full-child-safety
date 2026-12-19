@@ -8,53 +8,50 @@ nav_key: main
 body_class: page-enquiry
 permalink: /enquiry.html
 ---
-<main>
-<div class="container">
-<!-- ===== HERO ===== -->
-<section aria-label="Enquiry hero" class="hero-card">
-<div class="hero-banner form-hero-banner" aria-hidden="true">
-  <img class="form-hero-banner__mark" src="{{ '/assets/logo.png?v=20261110-new-logo-v2' | relative_url }}" alt="" />
-  <div class="form-hero-banner__wordmark">Magic Math Master</div>
-  <div class="form-hero-banner__tagline">Inspire Curiosity. Think Smarter.</div>
-</div>
-<div class="hero-copy">
-<h1 class="hero-title">Enquiry</h1>
-<p class="hero-desc">
-          Send your questions — we’ll reply as soon as possible.<br/>
-          Tell us your child’s <strong>year level</strong>, your goal
-          (<strong>catch up / keep up / get ahead</strong>), and any topics you’d like help with.
-        </p>
-<div class="hero-pills">
-<span class="hero-pill">Clear next steps</span>
-<span class="hero-pill">Friendly communication</span>
-<span class="hero-pill">Confidence-first teaching</span>
-</div>
-<div class="hero-actions">
-<a class="btn btn-amber" href="register.html">Register for Tutoring</a>
-<a class="btn btn-secondary" href="club-register.html">
-            Maths Club Registration
-            <span class="badge">Club only</span>
-</a>
-</div>
-</div>
+<section class="page-hero page-hero--banner family-hero" aria-labelledby="family-title">
+  <div class="page-hero__banner" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <h1 id="family-title">Enquiry</h1>
+    <div class="family-tagline">Have Questions? We're Here to Help</div>
+    <div class="family-description">Ask about our tutoring programs, schedules, student assessment, or custom learning plans.</div>
+    <ul class="family-highlights">
+      <li><span aria-hidden="true">✓</span> Qualified Educator</li>
+      <li><span aria-hidden="true">✓</span> Personalized Learning Plan</li>
+      <li><span aria-hidden="true">✓</span> Clear Communication with Families</li>
+    </ul>
+    <div class="family-note">Send us a quick message and we'll help find the right maths pathway for your student.</div>
+  </div>
 </section>
-<!-- ===== FORM ===== -->
+<main class="family-main">
+<div class="container">
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
 <script src="/assets/js/phone.js?v=1"></script>
 <script src="/assets/js/international.js?v=3"></script>
 <div class="gate-anchor" id="enquiry-form">
-<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
-<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
-<strong>Enquiry</strong>
-<h2>Verify your contact</h2>
-<p class="world-welcome">International students are welcome! Join online tutoring or Maths Club from anywhere. Choose your country and time zone after verification. All fees are in Australian dollars (AUD).</p>
-<p>We’ll send a link to open this form. The link expires in 60 minutes and works for one submission.</p>
+<form id="contact-gate" aria-labelledby="verify-heading" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<div class="verify-banner">
+  <div class="verify-brand">
+    <img src="/assets/logo.png" width="68" height="68" alt="Ma³">
+    <img src="/assets/mmm-wordmark.png" width="120" height="18" alt="Magic Math Master">
+  </div>
+  <h2 id="verify-heading">Verify Your Contact</h2>
+  <div aria-hidden="true"></div>
+</div>
+<div class="verify-body">
+<p class="world-welcome">International students are welcome!</p>
+<p>We'll send a link to open the enquiry form. The link expires in 60 minutes and works for one submission.</p>
 <label hidden>Verify by<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">Email address</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
 <input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
-<button type="submit" class="btn btn-amber" disabled>Send my link</button>
+<button type="submit" class="btn send-link" disabled>Send my link</button>
 <p role="status" aria-live="polite"></p><noscript>JavaScript is required to verify your contact.</noscript>
+</div>
 </form>
+<div class="verify-contacts">
+  <span>Questions? <a href="tel:+61433785162">0433 785 162</a></span>
+  <span aria-hidden="true">|</span><a href="https://wa.me/61433785162" target="_blank" rel="noopener">WhatsApp</a>
+  <span aria-hidden="true">|</span><a href="mailto:info@magicmathmaster.com.au">info@magicmathmaster.com.au</a>
+</div>
 </div>
 <section class="wrap" id="verified-enquiry-form" data-verified-form hidden>
 <div class="form-card">

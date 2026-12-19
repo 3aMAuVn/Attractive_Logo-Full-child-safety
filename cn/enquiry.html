@@ -9,52 +9,50 @@ permalink: /cn/enquiry.html
 hero_title: 咨询
 hero_subtitle: 欢迎向我们提出任何课程问题
 ---
-<main>
-<div class="container">
-<!-- ===== HERO ===== -->
-<section aria-label="咨询 hero" class="hero-card">
-<div class="hero-banner form-hero-banner" aria-hidden="true">
-  <img class="form-hero-banner__mark" src="{{ '/assets/logo.png?v=20261110-new-logo-v2' | relative_url }}" alt="" />
-  <div class="form-hero-banner__wordmark">Magic Math Master</div>
-  <div class="form-hero-banner__tagline">激发好奇心，启迪智慧思考。</div>
-</div>
-<div class="hero-copy">
-<h1 class="hero-title">咨询</h1>
-<p class="hero-desc">
-   欢迎把您的问题发给我们——我们会尽快回复。<br/>
-   请告诉我们孩子的<strong>年级</strong>、您的目标（<strong>补基础 / 跟上进度 / 提前拓展</strong>），和希望获得帮助的具体主题。
-  </p>
-<div class="hero-pills">
-<span class="hero-pill">清晰的下一步建议</span>
-<span class="hero-pill">友善的沟通</span>
-<span class="hero-pill">以建立信心为先的教学</span>
-</div>
-<div class="hero-actions">
-<a class="btn btn-amber" href="register.html">报名辅导</a>
-<a class="btn btn-secondary" href="club-register.html">
-   数学俱乐部报名
-   <span class="badge">仅限俱乐部</span>
-</a>
-</div>
-</div>
+<section class="page-hero page-hero--banner family-hero" aria-labelledby="family-title">
+  <div class="page-hero__banner" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <h1 id="family-title">咨询</h1>
+    <div class="family-tagline">有疑问？我们随时为您解答</div>
+    <div class="family-description">欢迎咨询辅导课程、上课时间、学生能力评估或个性化学习计划。</div>
+    <ul class="family-highlights">
+      <li><span aria-hidden="true">✓</span> 专业教师</li>
+      <li><span aria-hidden="true">✓</span> 个性化学习计划</li>
+      <li><span aria-hidden="true">✓</span> 与家长清晰沟通</li>
+    </ul>
+    <div class="family-note">请给我们留言，我们会帮助您为孩子选择合适的数学学习路径。</div>
+  </div>
 </section>
-<!-- ===== FORM ===== -->
+<main class="family-main">
+<div class="container">
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
 <script src="/assets/js/phone.js?v=1"></script>
 <script src="/assets/js/international.js?v=3"></script>
 <div class="gate-anchor" id="enquiry-form">
-<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
-<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
-<strong>咨询</strong>
-<h2>验证联系方式</h2>
-<p class="world-welcome">欢迎国际学生！您可以在世界各地参加在线辅导或数学俱乐部。验证后请选择国家或地区和时区。 所有费用均以澳元（AUD）计价。</p>
-<p>我们将发送打开此表单的链接。链接有效期为60分钟，仅可提交一次。</p>
+<form id="contact-gate" aria-labelledby="verify-heading" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<div class="verify-banner">
+  <div class="verify-brand">
+    <img src="/assets/logo.png" width="68" height="68" alt="Ma³">
+    <img src="/assets/mmm-wordmark.png" width="120" height="18" alt="Magic Math Master">
+  </div>
+  <h2 id="verify-heading">验证联系方式</h2>
+  <div aria-hidden="true"></div>
+</div>
+<div class="verify-body">
+<p class="world-welcome">欢迎国际学生！</p>
+<p>我们将发送链接，供您打开咨询表。 链接在 60 分钟内有效，仅可提交一次。</p>
 <label hidden>验证方式<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">电子邮箱</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
 <input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
-<button type="submit" class="btn btn-amber" disabled>发送链接</button>
+<button type="submit" class="btn send-link" disabled>发送链接</button>
 <p role="status" aria-live="polite"></p><noscript>请启用 JavaScript 以验证联系方式。</noscript>
+</div>
 </form>
+<div class="verify-contacts">
+  <span>有疑问？ <a href="tel:+61433785162">0433 785 162</a></span>
+  <span aria-hidden="true">|</span><a href="https://wa.me/61433785162" target="_blank" rel="noopener">WhatsApp</a>
+  <span aria-hidden="true">|</span><a href="mailto:info@magicmathmaster.com.au">info@magicmathmaster.com.au</a>
+</div>
 </div>
 <section class="wrap" id="verified-enquiry-form" data-verified-form hidden>
 <div class="form-card">

@@ -9,57 +9,51 @@ permalink: /cn/register.html
 hero_title: 报名
 hero_subtitle: 开始您的数学学习之旅
 ---
-<main>
+<section class="page-hero page-hero--banner family-hero" aria-labelledby="family-title">
+  <div class="page-hero__banner" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <h1 id="family-title">辅导报名</h1>
+    <div class="family-tagline">让数学学习充满魔力</div>
+    <div class="family-description">从学前班到十二年级，循序渐进地学习数学，逐步建立自信。</div>
+    <ul class="family-highlights">
+      <li><span aria-hidden="true">✓</span> 专业教师</li>
+      <li><span aria-hidden="true">✓</span> 个性化学习计划</li>
+      <li><span aria-hidden="true">✓</span> 与家长清晰沟通</li>
+    </ul>
+    <div class="family-note">请填写报名表，帮助我们为孩子选择最合适的课程。</div>
+  </div>
+</section>
+<main class="family-main">
 <div class="page-register">
 <div class="container">
-<section aria-label="魔法数学大师 banner hero" class="hero-card">
-<div class="hero-banner form-hero-banner" aria-hidden="true">
-  <img class="form-hero-banner__mark" src="{{ '/assets/logo.png?v=20261110-new-logo-v2' | relative_url }}" alt="" />
-  <div class="form-hero-banner__wordmark">Magic Math Master</div>
-  <div class="form-hero-banner__tagline">激发好奇心，启迪智慧思考。</div>
-</div>
-<div class="hero-copy">
-<h1 class="hero-title">报名参加魔法数学大师辅导课程</h1>
-<p class="hero-desc">
-   请填写此报名表，我们会尽快与您联系，确认最适合孩子的下一步安排。
-  </p>
-<div class="hero-pills">
-<span class="hero-pill">学前班至12年级</span>
-<span class="hero-pill">线上与线下课程</span>
-<span class="hero-pill">以建立信心为先的教学</span>
-</div>
-</div>
-</section>
-<section class="page-card register-intro">
-<h2 class="page-title"><span class="emoji">🧮</span> 报名参加魔法数学大师辅导课程</h2>
-<p class="lead"><strong>魔法数学大师（武雪博士）的正式报名表。</strong></p>
-<p class="lead">本表收集的信息仅用于就辅导、报名及适合的课程安排与您联系。</p>
-<p class="lead">有问题吗？</p>
-<div class="contact-list">
-<a href="tel:+61433785162">📞 0433 785 162</a>
-<a href="https://wa.me/61433785162" rel="noopener" target="_blank">🟢 即时通讯</a>
-<a href="mailto:magicmathmasters@gmail.com?subject=Magic%20Math%20Master%20Registration">✉️ magicmathmasters@gmail.com</a>
-</div>
-<p class="lead">
-  如果您希望报名参加 魔法数学大师 课程，请填写此表。我们会尽快与您联系，确认最适合孩子的下一步安排。
-  </p>
-</section>
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
 <script src="/assets/js/phone.js?v=1"></script>
 <script src="/assets/js/international.js?v=3"></script>
 <div class="gate-anchor">
-<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
-<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
-<strong>辅导报名</strong>
-<h2>验证联系方式</h2>
-<p class="world-welcome">欢迎国际学生！您可以在世界各地参加在线辅导或数学俱乐部。验证后请选择国家或地区和时区。 所有费用均以澳元（AUD）计价。</p>
-<p>我们将发送打开此表单的链接。链接有效期为60分钟，仅可提交一次。</p>
+<form id="contact-gate" aria-labelledby="verify-heading" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<div class="verify-banner">
+  <div class="verify-brand">
+    <img src="/assets/logo.png" width="68" height="68" alt="Ma³">
+    <img src="/assets/mmm-wordmark.png" width="120" height="18" alt="Magic Math Master">
+  </div>
+  <h2 id="verify-heading">验证联系方式</h2>
+  <div aria-hidden="true"></div>
+</div>
+<div class="verify-body">
+<p class="world-welcome">欢迎国际学生！</p>
+<p>我们将发送链接，供您打开报名表。 链接在 60 分钟内有效，仅可提交一次。</p>
 <label hidden>验证方式<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">电子邮箱</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
 <input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
-<button type="submit" class="btn btn-amber" disabled>发送链接</button>
+<button type="submit" class="btn send-link" disabled>发送链接</button>
 <p role="status" aria-live="polite"></p><noscript>请启用 JavaScript 以验证联系方式。</noscript>
+</div>
 </form>
+<div class="verify-contacts">
+  <span>有疑问？ <a href="tel:+61433785162">0433 785 162</a></span>
+  <span aria-hidden="true">|</span><a href="https://wa.me/61433785162" target="_blank" rel="noopener">WhatsApp</a>
+  <span aria-hidden="true">|</span><a href="mailto:info@magicmathmaster.com.au">info@magicmathmaster.com.au</a>
+</div>
 </div>
 <form action="https://practice.magicmathmaster.com.au/forms-api/register" id="registerForm" method="post" novalidate="" data-verified-form hidden>
 <input type="text" name="website" autocomplete="off" tabindex="-1" hidden aria-hidden="true"/>
