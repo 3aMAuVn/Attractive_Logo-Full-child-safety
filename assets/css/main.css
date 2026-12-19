@@ -7391,9 +7391,9 @@ body.page-vi .hero-snap-grid.hero-snap-grid-split{ grid-template-columns: minmax
   box-sizing:border-box;
 }
 .page-contact .qr-body,
-.page-vi-contact .qr-body{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;}
+.page-vi-contact .qr-body{display:grid;grid-template-columns:max(150px, var(--qr-size, 150px)) minmax(0, 1fr);gap:14px;align-items:center;}
 .page-contact .qr-img,
-.page-vi-contact .qr-img{width:150px;height:150px;object-fit:contain;padding:10px;border-radius:14px;border:2px solid rgba(0,0,0,.10);background:rgba(255,255,255,.78);}
+.page-vi-contact .qr-img{box-sizing:border-box;width:var(--qr-size,150px);max-width:100%;height:auto;aspect-ratio:1;image-rendering:pixelated;object-fit:contain;padding:0;justify-self:center;border-radius:0;border:0;background:white;}
 .page-contact .qr-actions,
 .page-vi-contact .qr-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
 .page-contact .contact-list,
