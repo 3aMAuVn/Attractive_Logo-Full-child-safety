@@ -10681,3 +10681,41 @@ body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero
 body.page-index:not(.page-vi):not(.page-cn) .hero.hero--with-banner .hero-snap-desc {
   max-width: min(100%, 94ch) !important;
 }
+
+/* Website QR cards */
+.footer-inline__email a.site-qr-mini {
+  display: grid;
+  justify-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+  padding: 8px 12px 12px;
+  border: 1px solid #d6e3f8;
+  border-radius: 16px;
+  background: #fff;
+  color: #102754 !important;
+  text-align: center;
+  font-size: .875rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+.site-qr-hub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 32px;
+  margin: 16px auto 0;
+  text-align: center;
+}
+.site-qr-hub > * { min-width: 0; max-width: 100%; }
+.site-qr-hub .section-title { display: block; margin: 0 auto 8px; }
+.site-qr-hub .qr-actions { justify-content: center; }
+.site-qr-hub img, .site-qr-mini img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: white;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
