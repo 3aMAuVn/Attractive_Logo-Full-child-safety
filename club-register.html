@@ -8,57 +8,55 @@ nav_key: main
 body_class: page-club-register
 permalink: /club-register.html
 ---
-<main>
-<div class="container">
-<!-- HERO uses style.css -->
-<section aria-label="Maths Club register hero" class="hero-card">
-<div class="hero-banner form-hero-banner" aria-hidden="true">
-  <img class="form-hero-banner__mark" src="{{ '/assets/logo.png?v=20261110-new-logo-v2' | relative_url }}" alt="" />
-  <div class="form-hero-banner__wordmark">Magic Math Master</div>
-  <div class="form-hero-banner__tagline">Inspire Curiosity. Think Smarter.</div>
-</div>
-<div class="hero-copy">
-<h1 class="hero-title">Register for Maths Club</h1>
-<p class="hero-desc">
-            Choose <strong>one club stream</strong> and enrol <strong>one or more students</strong> in one booking.
-            Maths Club is online and students can join from anywhere.
-          </p>
-<div class="hero-pills">
-<span class="hero-pill">Club only</span>
-<span class="hero-pill">Multi-student booking</span>
-<span class="hero-pill">Flexible online participation</span>
-</div>
-<div class="hero-actions">
-<a class="btn btn-amber" href="#club-register">Register now</a>
-<a class="btn btn-secondary" href="pricing.html#maths-club-fee">View fees</a>
-<a class="btn btn-outline" href="mathclub.html">Maths Club info</a>
-<a class="btn btn-success" href="enquiry.html">Tutoring enquiry</a>
-</div>
-<p class="section-sub util-mt-14">
-            Questions before registering? Contact us via
-            <a class="link-strong" href="https://wa.me/61433785162" rel="noopener" target="_blank">WhatsApp</a>
-            or
-            <a class="link-strong" href="mailto:magicmathmasters@gmail.com?subject=Maths%20Club%20Registration%20Question">email</a>
-            — we’re happy to help.
-          </p>
-</div>
+<section class="page-hero page-hero--banner family-hero" aria-labelledby="family-title">
+  <div class="page-hero__banner" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <h1 id="family-title">Maths Club Registration</h1>
+    <div class="family-tagline">Where Learning Maths Becomes Magical</div>
+    <div class="family-description">Build confidence with weekly maths challenges, puzzles and problem-solving from Prep to Year 12.</div>
+    <ul class="family-highlights">
+      <li><span aria-hidden="true">✓</span> Online from anywhere</li>
+      <li><span aria-hidden="true">✓</span> Weekly practice</li>
+      <li><span aria-hidden="true">✓</span> Multi-student booking</li>
+    </ul>
+    <div class="family-note">Choose one club stream for all students in this booking.</div>
+  </div>
 </section>
+<main class="family-main">
+<div class="container">
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
 <script src="/assets/js/phone.js?v=1"></script>
 <script src="/assets/js/international.js?v=3"></script>
 <div class="gate-anchor" id="club-register">
-<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
-<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
-<strong>Maths Club membership</strong>
-<h2>Verify your contact</h2>
-<p class="world-welcome">International students are welcome! Join online tutoring or Maths Club from anywhere. Choose your country and time zone after verification. All fees are in Australian dollars (AUD).</p>
-<p>We’ll send a link to open this form. The link expires in 60 minutes and works for one submission.</p>
+<form id="contact-gate" aria-labelledby="verify-heading" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<div class="verify-banner">
+  <div class="verify-brand">
+    <img src="/assets/logo.png" width="68" height="68" alt="Ma³">
+    <img src="/assets/mmm-wordmark.png" width="120" height="18" alt="Magic Math Master">
+  </div>
+  <h2 id="verify-heading">Verify Your Contact</h2>
+  <div aria-hidden="true"></div>
+</div>
+<div class="verify-body">
+<p class="world-welcome">International students are welcome!</p>
+<p>We'll send a link to open this form. The link expires in 60 minutes and works for one submission.</p>
 <label hidden>Verify by<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">Email address</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
 <input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
-<button type="submit" class="btn btn-amber" disabled>Send my link</button>
+<button type="submit" class="btn send-link" disabled>Send my link</button>
 <p role="status" aria-live="polite"></p><noscript>JavaScript is required to verify your contact.</noscript>
+</div>
 </form>
+<div class="verify-contacts">
+  <span>Questions? <a href="tel:+61433785162">0433 785 162</a></span>
+  <span aria-hidden="true">|</span><a href="https://wa.me/61433785162" target="_blank" rel="noopener">WhatsApp</a>
+  <span aria-hidden="true">|</span><a href="mailto:info@magicmathmaster.com.au">info@magicmathmaster.com.au</a>
+</div>
+</div>
+<div class="verify-contacts club-resources">
+  <a href="pricing.html#maths-club-fee">View fees (AUD)</a>
+  <a href="mathclub.html">Maths Club info</a>
+  <a href="enquiry.html">Tutoring enquiry</a>
 </div>
 <section class="anchor-target" id="verified-club-register" data-verified-form hidden>
 <div class="club-shell">

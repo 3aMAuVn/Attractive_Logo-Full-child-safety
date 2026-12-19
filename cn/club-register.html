@@ -9,56 +9,55 @@ permalink: /cn/club-register.html
 hero_title: 数学俱乐部报名
 hero_subtitle: 报名参加数学俱乐部
 ---
-<main>
-<div class="container">
-<!-- HERO uses style.css -->
-<section aria-label="数学俱乐部报名横幅" class="hero-card">
-<div class="hero-banner form-hero-banner" aria-hidden="true">
-  <img class="form-hero-banner__mark" src="{{ '/assets/logo.png?v=20261110-new-logo-v2' | relative_url }}" alt="" />
-  <div class="form-hero-banner__wordmark">Magic Math Master</div>
-  <div class="form-hero-banner__tagline">激发好奇心，启迪智慧思考。</div>
-</div>
-<div class="hero-copy">
-<h1 class="hero-title">报名参加数学俱乐部</h1>
-<p class="hero-desc">
-   请选择<strong>一个俱乐部分组</strong>，并可在同一次报名中为<strong>一位或多位学生</strong>完成报名。数学俱乐部为线上课程，学生可在任何地点参加。
-   </p>
-<div class="hero-pills">
-<span class="hero-pill">仅限俱乐部</span>
-<span class="hero-pill">可多名学生一起报名</span>
-<span class="hero-pill">灵活的线上参与方式</span>
-</div>
-<div class="hero-actions">
-<a class="btn btn-amber" href="#club-register">立即报名</a>
-<a class="btn btn-secondary" href="pricing.html#maths-club-fee">查看费用</a>
-<a class="btn btn-outline" href="mathclub.html">数学俱乐部详情</a>
-<a class="btn btn-success" href="enquiry.html">辅导咨询</a>
-</div>
-<p class="section-sub util-mt-14">
-   如果您在报名前有任何问题，可以通过
-   <a class="link-strong" href="https://wa.me/61433785162" rel="noopener" target="_blank">即时通讯</a>
-   或
-   <a class="link-strong" href="mailto:magicmathmasters@gmail.com?subject=Maths%20Club%20Registration%20Question">电子邮箱</a>
-   与我们联系，我们很乐意协助。
-   </p>
-</div>
+<section class="page-hero page-hero--banner family-hero" aria-labelledby="family-title">
+  <div class="page-hero__banner" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    <h1 id="family-title">数学俱乐部报名</h1>
+    <div class="family-tagline">让数学学习充满魔力</div>
+    <div class="family-description">通过每周的数学挑战、趣味谜题和解题练习，帮助学前班到十二年级的学生建立自信。</div>
+    <ul class="family-highlights">
+      <li><span aria-hidden="true">✓</span> 随时随地在线学习</li>
+      <li><span aria-hidden="true">✓</span> 每周练习</li>
+      <li><span aria-hidden="true">✓</span> 可同时为多名学生报名</li>
+    </ul>
+    <div class="family-note">请为本次报名的所有学生选择同一个俱乐部组别。</div>
+  </div>
 </section>
+<main class="family-main">
+<div class="container">
 <script src="/assets/js/vendor/libphonenumber-min.js"></script>
 <script src="/assets/js/phone.js?v=1"></script>
 <script src="/assets/js/international.js?v=3"></script>
 <div class="gate-anchor" id="club-register">
-<form id="contact-gate" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
-<img width="86" height="86" src="https://practice.magicmathmaster.com.au/assets/ma3-brain.png" alt="Ma³ Magic Math Master">
-<strong>数学俱乐部报名</strong>
-<h2>验证联系方式</h2>
-<p class="world-welcome">欢迎国际学生！您可以在世界各地参加在线辅导或数学俱乐部。验证后请选择国家或地区和时区。 所有费用均以澳元（AUD）计价。</p>
-<p>我们将发送打开此表单的链接。链接有效期为60分钟，仅可提交一次。</p>
+<form id="contact-gate" aria-labelledby="verify-heading" method="post" action="https://practice.magicmathmaster.com.au/forms-api/request-contact">
+<div class="verify-banner">
+  <div class="verify-brand">
+    <img src="/assets/logo.png" width="68" height="68" alt="Ma³">
+    <img src="/assets/mmm-wordmark.png" width="120" height="18" alt="Magic Math Master">
+  </div>
+  <h2 id="verify-heading">验证联系方式</h2>
+  <div aria-hidden="true"></div>
+</div>
+<div class="verify-body">
+<p class="world-welcome">欢迎国际学生！</p>
+<p>我们将发送链接，供您打开报名表。 链接在 60 分钟内有效，仅可提交一次。</p>
 <label hidden>验证方式<select name="contact_type"><option value="email">Email</option></select></label>
 <label><span id="contact-label">电子邮箱</span><input type="email" name="contact_value" required maxlength="254" autocomplete="email" placeholder="name@example.com"></label>
 <input type="text" name="website" autocomplete="off" hidden tabindex="-1" aria-hidden="true">
-<button type="submit" class="btn btn-amber" disabled>发送链接</button>
+<button type="submit" class="btn send-link" disabled>发送链接</button>
 <p role="status" aria-live="polite"></p><noscript>请启用 JavaScript 以验证联系方式。</noscript>
+</div>
 </form>
+<div class="verify-contacts">
+  <span>有疑问？ <a href="tel:+61433785162">0433 785 162</a></span>
+  <span aria-hidden="true">|</span><a href="https://wa.me/61433785162" target="_blank" rel="noopener">WhatsApp</a>
+  <span aria-hidden="true">|</span><a href="mailto:info@magicmathmaster.com.au">info@magicmathmaster.com.au</a>
+</div>
+</div>
+<div class="verify-contacts club-resources">
+  <a href="pricing.html#maths-club-fee">查看费用（澳元）</a>
+  <a href="mathclub.html">数学俱乐部介绍</a>
+  <a href="enquiry.html">辅导咨询</a>
 </div>
 <section class="anchor-target" id="verified-club-register" data-verified-form hidden>
 <div class="club-shell">

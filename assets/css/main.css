@@ -10621,8 +10621,10 @@ main.family-main{padding-top:0}
   .verify-contacts span[aria-hidden]{display:none}
 }
 
-body:is(.page-register,.page-enquiry) .family-hero.page-hero:has(#family-title),
-body:is(.page-register,.page-enquiry) .family-hero.page-hero:has(#family-title) .page-hero__banner {
+body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero:has(#family-title),
+body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero:has(#family-title) .page-hero__banner {
   border-radius:0!important;
   margin-block:0!important;
 }
+
+.page-club-register .family-main .club-resources{margin:0 auto 24px;gap:8px 20px;font-weight:600}
