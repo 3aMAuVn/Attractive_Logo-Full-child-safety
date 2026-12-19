@@ -13,14 +13,12 @@
   <div class="container topbar-inner">
     <a class="brand" href="{% if is_vi %}{{ '/vi/' | relative_url }}{% elsif is_zh %}{{ '/cn/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" aria-label="{% if is_vi %}Trang chủ {{ site.data.site.brand }}{% elsif is_zh %}{{ site.data.site.brand_zh }} 首页{% else %}{{ site.data.site.brand }} home{% endif %}">
       <img class="brand-logo" src="{{ asset_prefix }}/assets/logo.png?v=20261110-new-logo-v2" alt="{% if is_zh %}{{ site.data.site.brand_zh }} 标志{% else %}{{ site.data.site.brand }} logo{% endif %}" />
-      <div class="brand-title" aria-hidden="true">
-        <b>{% if is_zh %}{{ site.data.site.brand_zh }}{% else %}{{ site.data.site.brand }}{% endif %}</b>
-        <span>{% if is_vi %}{{ site.data.site.tagline_vi }}{% elsif is_zh %}{{ site.data.site.tagline_zh }}{% else %}{{ site.data.site.tagline }}{% endif %}</span>
-      </div>
+      <img class="mmm-wordmark" src="{{ asset_prefix }}/assets/mmm-wordmark.png" width="1525" height="228" alt="Magic Math Master" />
     </a>
 
     <div class="nav-wrap">
-      <nav class="nav premium-nav" aria-label="{% if is_vi %}Điều hướng chính{% elsif is_zh %}主导航{% else %}Primary navigation{% endif %}">
+      <button class="mmm-nav-toggle" type="button" hidden aria-expanded="false" aria-controls="mmm-main-links" aria-label="{% if is_vi %}Menu điều hướng{% elsif is_zh %}导航菜单{% else %}Navigation menu{% endif %}">☰</button>
+      <nav id="mmm-main-links" class="nav premium-nav" aria-label="{% if is_vi %}Điều hướng chính{% elsif is_zh %}主导航{% else %}Primary navigation{% endif %}">
         {% for item in site.data.navigation[nav_key] %}
           <a href="{{ item.url | relative_url }}" class="{% if item.cta %}nav-cta{% endif %}" data-nav>{{ item.title }}</a>
         {% endfor %}

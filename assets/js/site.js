@@ -878,3 +878,16 @@
     initPricingTool();
   });
 })();
+
+(function initBrandNav(){
+  const nav=document.getElementById('mmm-main-links');
+  if(!nav)return;
+  const wrap=nav.parentElement, button=wrap.querySelector('.mmm-nav-toggle');
+  const close=()=>button.setAttribute('aria-expanded','false');
+  button.hidden=false;
+  button.onclick=()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+  document.addEventListener('click',e=>{if(!button.contains(e.target))close()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){close();button.focus()}
+  });
+})();
