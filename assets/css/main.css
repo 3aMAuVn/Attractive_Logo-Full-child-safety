@@ -10638,3 +10638,24 @@ body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero
 #vicOptions li:hover,#vicOptions li[aria-selected="true"]{background:#eaf3ff;box-shadow:inset 3px 0 #0057d9}
 #vicManual{background:transparent;color:#094fac;padding:7px 0;border:0;cursor:pointer;text-decoration:underline;font:inherit;font-size:.9rem}
 .vic-credit a{color:#094fac;text-decoration:underline}
+
+/* Dense Vietnamese and Chinese email codes need larger, square modules. */
+.qr-card .qr-body.email-scan {
+  grid-template-columns: minmax(0,1fr);
+  container-type: inline-size;
+}
+.email-scan .qr-original {
+  display: block;
+  justify-self: center;
+  width: min(100%, var(--qr-size));
+  background: white;
+  cursor: zoom-in;
+}
+.email-scan .qr-original .qr-img { display:block; width:100%; }
+@container (min-width: 516px) {
+  .email-scan .qr-original { width:var(--qr-large); }
+}
+@media (min-width: 1680px) {
+  .qr-card .qr-body.email-scan { grid-template-columns:var(--qr-large) minmax(0,1fr); }
+  .email-scan .qr-original { width:var(--qr-large); }
+}
