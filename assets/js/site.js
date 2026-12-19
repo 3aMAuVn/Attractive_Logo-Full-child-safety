@@ -537,7 +537,7 @@
     let source, timer, revision = 0, matches = [], active = -1, filled = '', manualMode = false;
 
     function load() {
-      if (!source) source = fetch('/assets/data/vic-schools.json', {credentials:'omit'})
+      if (!source) source = fetch('/assets/data/au-schools.json', {credentials:'omit'})
         .then(r => { if (!r.ok) throw Error(); return r.json(); })
         .then(rows => rows.map(row => ({
           ...row, key: normalize(row.name), town: normalize(row.suburb)
@@ -661,14 +661,13 @@
 
 
     const lesson = form.querySelector('#lessonType');
-    const group = form.querySelector('[data-group-lessons]');
     const schoolFields = form.querySelector('#schoolGroupFields');
     const schoolNote = form.querySelector('#schoolGroupNote');
     const resetLookup = initSchoolLookup(schoolFields);
     function toggleSchoolGroup() {
-      if (!schoolFields || !group || !lesson) return;
+      if (!schoolFields || !lesson) return;
       const school = !!lesson.selectedOptions[0]?.hasAttribute('data-school-group');
-      const active = school && group.checked;
+      const active = school;
       schoolNote.hidden = !school;
       schoolFields.hidden = !active;
       if (!active) resetLookup();
@@ -680,7 +679,6 @@
     }
     if (schoolFields) {
       lesson.addEventListener('change', toggleSchoolGroup);
-      group.addEventListener('change', toggleSchoolGroup);
       toggleSchoolGroup();
     }
 
