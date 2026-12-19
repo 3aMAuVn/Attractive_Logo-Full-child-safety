@@ -10628,3 +10628,13 @@ body:is(.page-register,.page-enquiry,.page-club-register) .family-hero.page-hero
 }
 
 .page-club-register .family-main .club-resources{margin:0 auto 24px;gap:8px 20px;font-weight:600}
+
+#schoolGroupFields {min-width:0;overflow-wrap:anywhere}
+#vicHint,.vic-credit,#vicStatus:not(:empty){display:block;font-size:.88rem;color:#405470;margin:5px 0;line-height:1.5}
+#vicOptions[hidden]{display:none!important}
+#vicOptions{list-style:none;margin:4px 0;padding:4px;max-height:min(300px,40vh);overflow:auto;overscroll-behavior:contain;background:white;border:1px solid #99b9e9;border-radius:12px}
+#vicOptions li{padding:10px 12px;margin:0;border-radius:8px;line-height:1.45;color:#344766;font-size:.9rem;cursor:pointer}
+#vicOptions strong{display:block;color:#102747;font-size:1rem}
+#vicOptions li:hover,#vicOptions li[aria-selected="true"]{background:#eaf3ff;box-shadow:inset 3px 0 #0057d9}
+#vicManual{background:transparent;color:#094fac;padding:7px 0;border:0;cursor:pointer;text-decoration:underline;font:inherit;font-size:.9rem}
+.vic-credit a{color:#094fac;text-decoration:underline}

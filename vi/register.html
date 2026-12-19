@@ -154,7 +154,12 @@ permalink: /vi/register.html
 <div id="schoolGroupFields" hidden>
   <div class="field-block" style="margin-top:14px">
     <label class="required" for="schoolName">Tên trường</label>
-    <input type="text" id="schoolName" name="school_name" autocomplete="off" maxlength="180" pattern=".*\S.*" placeholder="Ví dụ: Coburg High School" disabled>
+    <small id="vicHint">Nhập ít nhất 2 ký tự của tên trường, khu vực hoặc mã bưu chính tại Victoria. Bạn có thể sửa cả hai ô.</small>
+    <input type="text" id="schoolName" name="school_name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="vicOptions" aria-describedby="vicHint" maxlength="180" pattern=".*\S.*" placeholder="Ví dụ: Coburg High School" disabled>
+    <ul id="vicOptions" role="listbox" aria-label="Các trường tại Victoria" hidden></ul>
+    <div id="vicStatus" role="status" aria-live="polite" data-empty="Không tìm thấy trường. Vui lòng tự nhập tên và địa chỉ trường." data-manual="Xóa và tự nhập" data-resume="Dùng gợi ý trường" data-edit="Vui lòng tự nhập cả hai ô." data-selected="Đã điền địa chỉ. Bạn có thể chỉnh sửa bên dưới." data-offline="Không tải được danh sách trường. Vui lòng tự nhập cả hai ô." data-results="Có {n} gợi ý. Dùng phím mũi tên và Enter để chọn."></div>
+    <button id="vicManual" type="button">Xóa và tự nhập</button>
+    <small class="vic-credit">Dữ liệu được biên soạn từ <a href="https://discover.data.vic.gov.au/dataset/school-locations-2026" target="_blank" rel="noopener noreferrer">School Locations 2026</a> · © State of Victoria (Department of Education) · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></small>
   </div>
   <div class="field-block" style="margin-top:14px">
     <label class="required" for="schoolAddress">Địa chỉ trường</label>

@@ -524,6 +524,127 @@
     grant.done();
   }
 
+  // Local lookup only. No family input is sent to a search service.
+  function initSchoolLookup(fields) {
+    const input = fields?.querySelector('#schoolName');
+    const list = fields?.querySelector('#vicOptions');
+    if (!input || !list) return () => {};
+    const address = fields.querySelector('#schoolAddress');
+    const status = fields.querySelector('#vicStatus');
+    const manual = fields.querySelector('#vicManual');
+    const msg = status.dataset;
+    const normalize = s => s.normalize('NFKD').toLowerCase().replace(/[\u0300-\u036f'’]/g, '').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    let source, timer, revision = 0, matches = [], active = -1, filled = '', manualMode = false;
+
+    function load() {
+      if (!source) source = fetch('/assets/data/vic-schools.json', {credentials:'omit'})
+        .then(r => { if (!r.ok) throw Error(); return r.json(); })
+        .then(rows => rows.map(row => ({
+          ...row, key: normalize(row.name), town: normalize(row.suburb)
+        }))).catch(() => null);
+      return source;
+    }
+    function close() {
+      clearTimeout(timer);
+      revision++;
+      active = -1;
+      matches = [];
+      input.setAttribute('aria-expanded','false');
+      input.removeAttribute('aria-activedescendant');
+      list.hidden = true;
+      list.replaceChildren();
+    }
+    function mode(value) {
+      manualMode = value;
+      manual.textContent = value ? msg.resume : msg.manual;
+      status.textContent = value ? msg.edit : '';
+    }
+    function reset() {
+      close();
+      filled = '';
+      mode(false);
+    }
+    function select(index) {
+      const school = matches[index];
+      if (!school) return;
+      input.value = school.name;
+      address.value = filled = school.address;
+      close();
+      status.textContent = msg.selected;
+    }
+    function search() {
+      close();
+      if (manualMode || fields.hidden) return;
+      status.textContent = '';
+      const q = normalize(input.value);
+      if (q.length < 2) return;
+      const current = revision;
+      timer = setTimeout(async () => {
+        const rows = await load();
+        if (current !== revision || fields.hidden || document.activeElement !== input) return;
+        if (!rows) { status.textContent = msg.offline; return; }
+        const words = q.split(' ');
+        const rank = r => r.key === q ? 0 : r.key.startsWith(q) ? 1 : r.town === q ? 2 : 3;
+        matches = rows.filter(r => {
+          const haystack = r.key+' '+r.town+' '+r.postcode;
+          return words.every(w => haystack.includes(w));
+        }).sort((a,b) => rank(a)-rank(b)).slice(0,8);
+        status.textContent = matches.length ? msg.results.replace('{n}',matches.length) : msg.empty;
+        matches.forEach((row,i) => {
+          const option = document.createElement('li');
+          option.id = 'vic-option-'+i;
+          option.setAttribute('role','option');
+          option.setAttribute('aria-selected','false');
+          const name = document.createElement('strong');
+          name.textContent = row.name;
+          option.append(name, document.createTextNode(row.address));
+          option.onmousedown = e => e.preventDefault();
+          option.onclick = () => select(i);
+          list.append(option);
+        });
+        list.hidden = !matches.length;
+        input.setAttribute('aria-expanded',String(!!matches.length));
+      },150);
+    }
+    input.addEventListener('focus', () => {
+      if (fields.hidden || manualMode) return;
+      load();
+      if (!filled) search();
+    });
+    input.addEventListener('input', e => {
+      if (filled && address.value === filled) address.value = '';
+      filled = '';
+      if (!e.isComposing) search();
+      else close();
+    });
+    input.addEventListener('compositionend',search);
+    input.addEventListener('blur',close);
+    input.addEventListener('keydown', e => {
+      if (e.isComposing) return;
+      if (e.key === 'Escape') { close(); status.textContent = ''; return; }
+      if (e.key === 'Enter' && active >= 0) {
+        e.preventDefault();
+        select(active);
+        return;
+      }
+      if (!['ArrowDown','ArrowUp'].includes(e.key) || manualMode) return;
+      e.preventDefault();
+      if (!matches.length) { search(); return; }
+      active = e.key === 'ArrowDown' ? (active+1)%matches.length :
+        active <= 0 ? matches.length-1 : active-1;
+      Array.from(list.children).forEach((el,i)=>el.setAttribute('aria-selected',String(active===i)));
+      input.setAttribute('aria-activedescendant',list.children[active].id);
+      list.children[active].scrollIntoView({block:'nearest'});
+    });
+    manual.onclick = () => {
+      close();
+      if (!manualMode) input.value = address.value = filled = '';
+      mode(!manualMode);
+      input.focus();
+    };
+    return reset;
+  }
+
   function initRegisterForm() {
     var form = document.getElementById('registerForm');
     if (!form) return;
@@ -543,12 +664,14 @@
     const group = form.querySelector('[data-group-lessons]');
     const schoolFields = form.querySelector('#schoolGroupFields');
     const schoolNote = form.querySelector('#schoolGroupNote');
+    const resetLookup = initSchoolLookup(schoolFields);
     function toggleSchoolGroup() {
       if (!schoolFields || !group || !lesson) return;
       const school = !!lesson.selectedOptions[0]?.hasAttribute('data-school-group');
       const active = school && group.checked;
       schoolNote.hidden = !school;
       schoolFields.hidden = !active;
+      if (!active) resetLookup();
       schoolFields.querySelectorAll('input').forEach(input => {
         input.disabled = !active;
         input.required = active;
