@@ -10108,15 +10108,19 @@ body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-sn
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-title {
   margin: 0 !important;
-  font-size: clamp(2.55rem, 5vw, 5rem) !important;
-  line-height: .98 !important;
+  font-size: clamp(2rem, 1rem + 3.9vw, 4.6rem) !important;
+  white-space: normal;
+  line-height: 1.06 !important;
   letter-spacing: -0.035em !important;
   text-wrap: balance;
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-tagline {
-  margin-top: clamp(18px, 2vw, 28px) !important;
-  font-size: clamp(1.15rem, 2vw, 1.7rem) !important;
+  max-width: 42ch !important;
+  margin: clamp(14px, 1.4vw, 22px) auto 0 !important;
+  white-space: normal !important;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, .85rem + .9vw, 1.65rem) !important;
   line-height: 1.25 !important;
   font-weight: 850 !important;
   color: #fff5cf !important;
@@ -10124,12 +10128,14 @@ body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-sn
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-desc,
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-desc-left {
-  max-width: 1120px !important;
+  max-width: 68ch !important;
+  white-space: normal !important;
   margin: clamp(18px, 2.4vw, 30px) auto 0 !important;
-  font-size: clamp(1.05rem, 1.5vw, 1.32rem) !important;
+  font-size: clamp(1rem, .8rem + .52vw, 1.22rem) !important;
   line-height: 1.55 !important;
   text-align: center !important;
   text-wrap: pretty;
+  text-wrap: balance;
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-full {
@@ -10141,31 +10147,39 @@ body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-sn
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 12px clamp(20px, 3vw, 42px) !important;
+  gap: 10px clamp(14px, 2vw, 32px) !important;
   margin: 0 auto clamp(23px, 2.7vw, 34px) !important;
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-checks span {
-  font-size: clamp(.98rem, 1.2vw, 1.16rem) !important;
+  font-size: clamp(.875rem, .64rem + .49vw, 1.05rem) !important;
+  max-width: 100%;
+  white-space: nowrap;
   font-weight: 800 !important;
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-pills {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  gap: 14px !important;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: clamp(10px, 1vw, 16px) !important;
   width: min(100%, 1080px) !important;
   margin: 0 auto !important;
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-pill {
-  min-height: 64px;
+  min-height: clamp(3.5rem, 4.5vw, 4.5rem);
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: normal;
+  text-wrap: balance;
   display: flex !important;
   align-items: center;
   justify-content: center;
-  padding: 13px 18px !important;
+  padding: 12px clamp(8px, .8vw, 14px) !important;
   border-radius: 22px !important;
-  font-size: clamp(.95rem, 1.15vw, 1.12rem) !important;
+  font-size: clamp(.875rem, .63rem + .4vw, 1rem) !important;
   line-height: 1.25;
   text-align: center;
   backdrop-filter: blur(8px);
@@ -10181,7 +10195,8 @@ body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-sn
 }
 
 body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-cta .btn {
-  min-width: 128px;
+  min-width: min(100%, 8rem);
+  font-size: clamp(.9rem, .75rem + .27vw, 1.05rem) !important;
   margin: 0 !important;
   box-shadow: 0 9px 22px rgba(0,0,0,.22);
 }
@@ -10254,13 +10269,17 @@ body:not(.page-demo):not([class*="page-demo-"]) .page-hero.page-hero--banner p {
   .brand-title b { font-size: 17px !important; }
 
   body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-title {
-    font-size: clamp(2.15rem, 12vw, 3.35rem) !important;
+    font-size: clamp(1.6rem, 7.5vw, 2.8rem) !important;
   }
 
   body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-checks {
     flex-direction: column !important;
     align-items: center !important;
     gap: 10px !important;
+  }
+  body.page-index .hero.hero--with-banner .hero-snap-checks span {
+    white-space: normal;
+    text-wrap: balance;
   }
 
   body:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner .hero-snap-cta .btn {
@@ -10559,7 +10578,7 @@ body.page-index:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-bann
 }
 body.page-index:not(.page-demo):not([class*="page-demo-"]) .hero.hero--with-banner > .container {
   width:100% !important;
-  max-width:960px !important;
+  max-width:1240px !important;
   margin:0 auto !important;
   text-align:center !important;
 }
