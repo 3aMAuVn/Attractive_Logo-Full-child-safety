@@ -10719,3 +10719,89 @@ body.page-index:not(.page-vi):not(.page-cn) .hero.hero--with-banner .hero-snap-d
   border-radius: 0;
   image-rendering: pixelated;
 }
+
+/* Responsive sizing baseline for content boxes, cards, and form pages. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+.container,
+.page-register > .container,
+body.page-club-register main > .container,
+body.page-enquiry main > .container {
+  width: calc(100% - 32px);
+  max-width: var(--max, 1180px);
+  min-width: 0;
+  margin-inline: auto;
+}
+.container > *, .form-card, .club-shell, .club-card,
+.about-card, .demo-test__card, .diff-card, .discount-card, .feature-card,
+.founder-card, .hero-card, .home-demo-showcase__card, .mini-card,
+.one2one-card, .page-card, .practice-card, .premium-card, .price-card,
+.program-feature-card, .trick-card, .info-card, .success-card, .modal-card,
+.consent-box, .box, .card, .qr-card, .submission-panel {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.form-card, .club-shell, .club-card {
+  width: 100%;
+  margin-inline: auto;
+}
+body.page-enquiry .form-card,
+body.page-register .form-card,
+body.page-club-register .form-card,
+body.page-club-register #club-register .form-card {
+  width: 100%;
+  max-width: 960px;
+}
+body.page-enquiry .form-card input,
+body.page-enquiry .form-card select,
+body.page-enquiry .form-card textarea,
+body.page-register .form-card input,
+body.page-register .form-card select,
+body.page-register .form-card textarea,
+body.page-club-register .form-card input,
+body.page-club-register .form-card select,
+body.page-club-register .form-card textarea {
+  width: 100%;
+  min-width: 0;
+}
+input, select, textarea, button { max-width: 100%; }
+input:not([type="checkbox"]):not([type="radio"]), select, textarea { min-width: 0; }
+table { max-width: 100%; }
+.table-responsive, .table-wrap, .submission-scroll, .admin-safe-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.feature-grid, .practice-grid, .trick-grid, .card-grid, .club-grid,
+.about-top-grid, .club-summary-grid, .diff-grid, .discount-card-grid, .info-grid,
+.mini-grid, .one2one__grid, .premium-card-grid, .price-grid, .qr-grid,
+.teach-grid, .triple-grid, .two-grid, .why-grid, .home-demo-showcase__cards,
+.policy-grid, .program-feature-grid, .subgroup-grid, .hero-snap-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  align-items: stretch;
+}
+.feature-grid > *, .practice-grid > *, .trick-grid > *, .card-grid > *,
+.about-top-grid > *, .club-grid > *, .club-summary-grid > *, .diff-grid > *, .info-grid > *,
+.mini-grid > *, .one2one__grid > *, .premium-card-grid > *, .price-grid > *,
+.qr-grid > *, .teach-grid > *, .triple-grid > *, .two-grid > *, .why-grid > *,
+.home-demo-showcase__cards > *, .policy-grid > *, .program-feature-grid > *,
+.subgroup-grid > *, .hero-snap-grid > * {
+  width: 100%; min-width: 0; height: 100%;
+}
+details:not([open]) > :not(summary) { display: none; }
+
+@media (min-width: 621px) {
+  body.page-enquiry main > .container,
+  body.page-register main > .container,
+  body.page-club-register main > .container { width: calc(100% - 48px); }
+}
+@media (max-width: 620px) {
+  .container,
+  .page-register > .container,
+  body.page-club-register main > .container,
+  body.page-enquiry main > .container { width: calc(100% - 24px); }
+  .form-card, .club-shell, .club-card { padding-inline: clamp(12px, 4vw, 16px); }
+}
